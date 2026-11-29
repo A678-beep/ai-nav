@@ -279,4 +279,27 @@
 <div style="margin-top:6px">本库未接 RAG 知识库检索；内容为行业知识模板与规则匹配生成。AI 生成内容标识 · 不承诺准确率 100%。</div>
 </div></footer>
 <script src="/enterprise/solutions/solutions.js"></script>
+<script>
+/* 行业深度包数据挂载（最小化改动，2026-11-29）：读不到则静默隐藏 */
+(function(){
+  try{
+    fetch('/enterprise/data/industry_packs.json',{cache:'no-store'})
+      .then(function(r){return r.ok?r.json():null;})
+      .then(function(d){
+        if(!d||!d.total_industries)return;
+        var el=document.getElementById('deepPackLine');
+        if(!el){
+          el=document.createElement('div');
+          el.id='deepPackLine';
+          el.style.cssText='margin-top:10px;font-size:13px;color:#4a6b8a;line-height:1.7';
+          var h=document.querySelector('.hero')||document.body;
+          h.appendChild(el);
+        }
+        el.textContent='行业深度调研已上线：'+d.total_industries+' 个行业 · '+d.total_pains+' 条微观痛点 · '+d.source_count+' 条来源 · 6 个打样行业包（餐饮/零售/工厂/园区/物业/教育）';
+      })
+      .catch(function(){});
+  }catch(e){}
+})();
+</script>
+
 </body></html>
