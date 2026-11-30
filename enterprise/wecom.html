@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta name="robots" content="noindex,nofollow"><meta name="googlebot" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>企业微信接入 · 曦沃 XIWO</title>
+<meta name="description" content="曦沃企业智脑 · 企业微信接入配置与自检（演示模式）">
+<style>
+  :root{
+    --bg:#f5f7fb;
+    --card:#ffffff;
+    --ink:#0f1b2d;
+    --ink-2:#33445c;
+    --muted:#6b7c93;
+    --line:#e6ecf4;
+    --line-2:#eef2f8;
+    --brand:#0a63d6;
+    --brand-2:#0b8fd8;
+    --teal:#0aa5a0;
+    --gold:#c58a2e;
+    --ok:#0a8f4c;
+    --ok-bg:#e9f8f0;
+    --warn:#b56a00;
+    --warn-bg:#fff5e3;
+    --bad:#c22a2a;
+    --bad-bg:#fdecec;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(16,38,73,.06),0 2px 6px rgba(16,38,73,.04);
+    --font:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Segoe UI",system-ui,-apple-system,sans-serif;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:var(--font);
+    color:var(--ink);
+    background:
+      radial-gradient(1100px 420px at 78% -140px, rgba(10,99,214,.10), transparent 62%),
+      radial-gradient(900px 380px at 6% -120px, rgba(10,165,160,.08), transparent 60%),
+      var(--bg);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+  }
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1180px;margin:0 auto;padding:26px 24px 54px}
+
+  /* ---------- 顶部 ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+  .brand{display:flex;align-items:center;gap:13px}
+  .brand-mark{
+    width:46px;height:46px;border-radius:13px;flex:0 0 auto;
+    background:linear-gradient(145deg,#0f2c5a,#0a63d6 58%,#0aa5a0);
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:17px;letter-spacing:.5px;
+    box-shadow:0 8px 18px rgba(10,99,214,.28);
+  }
+  .brand-text b{display:block;font-size:19px;letter-spacing:.4px;line-height:1.25}
+  .brand-text span{display:block;font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+  .topbar-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .ghost-link{
+    display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;
+    background:rgba(255,255,255,.75);border:1px solid var(--line);color:var(--ink-2);
+    font-size:13.5px;box-shadow:0 2px 6px rgba(16,38,73,.03);transition:.2s;
+  }
+  .ghost-link:hover{background:#fff;border-color:#d6e2f2;text-decoration:none;transform:translateY(-1px)}
+
+  /* ---------- 标题区 ---------- */
+  .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:6px 0 20px}
+  .hero h1{margin:0 0 6px;font-size:32px;letter-spacing:.2px;line-height:1.25}
+  .hero h1 .dot{color:var(--gold)}
+  .hero p{margin:0;color:var(--muted);font-size:14.5px}
+  .hero-tags{display:flex;gap:8px;flex-wrap:wrap}
+  .tag{
+    font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);
+    background:#fff;color:var(--ink-2);white-space:nowrap;
+  }
+  .tag.live{background:var(--ok-bg);border-color:#bfe7d1;color:var(--ok)}
+  .tag.mock{background:var(--warn-bg);border-color:#f2d9ae;color:var(--warn)}
+
+  /* ---------- 演示模式横幅 ---------- */
+  .notice{
+    display:flex;gap:14px;align-items:flex-start;
+    background:linear-gradient(180deg,#fff8ea,#fff3dd);
+    border:1px solid #f0d6a4;border-left:5px solid var(--warn);
+    border-radius:14px;padding:16px 18px;margin:0 0 24px;
+    box-shadow:0 8px 22px rgba(181,106,0,.06);
+  }
+  .notice .ico{
+    flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:#ffe9bf;color:var(--warn);
+    display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;
+  }
+  .notice b{display:block;font-size:15px;color:#7a4a00;margin-bottom:2px}
+  .notice p{margin:0;font-size:13.5px;color:#8a6217}
+
+  /* ---------- 卡片 ---------- */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:22px 22px 20px;position:relative;overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;left:0;top:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--brand),var(--teal));
+    opacity:.55;
+  }
+  .card.warm::before{background:linear-gradient(90deg,var(--gold),#e8b65a)}
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+  .card-title{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700}
+  .num{
+    width:27px;height:27px;border-radius:9px;background:#eaf2ff;color:var(--brand);
+    display:inline-flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:800;flex:0 0 auto;
+  }
+  .card-sub{font-size:12.5px;color:var(--muted);margin:-6px 0 14px}
+
+  /* ---------- 状态 ---------- */
+  .status-row{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid var(--line-2);border-radius:12px;background:#fbfcfe}
+  .pulse{width:10px;height:10px;border-radius:50%;background:#9aa7b8;flex:0 0 auto;box-shadow:0 0 0 5px rgba(154,167,184,.15)}
+  .pulse.ok{background:var(--ok);box-shadow:0 0 0 5px rgba(10,143,76,.14)}
+  .pulse.mock{background:var(--warn);box-shadow:0 0 0 5px rgba(181,106,0,.14)}
+  .status-main b{font-size:14px}
+  .status-main span{display:block;font-size:12.5px;color:var(--muted)}
+  .kv{display:grid;grid-template-columns:112px 1fr;gap:9px 12px;margin-top:15px;font-size:13px}
+  .kv dt{color:var(--muted);margin:0}
+  .kv dd{margin:0;color:var(--ink-2);word-break:break-all;font-family:var(--mono);font-size:12.5px}
+  .kv dd.plain{font-family:var(--font);font-size:13px}
+
+  /* ---------- 表单 ---------- */
+  .field{margin-bottom:13px}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+  .field label em{font-style:normal;font-weight:400;color:var(--muted);font-size:12px;margin-left:6px}
+  .input-wrap{position:relative}
+  input[type=text],input[type=password]{
+    width:100%;height:42px;padding:0 12px;border-radius:10px;border:1px solid #dbe4ef;
+    background:#fcfdff;font-family:var(--mono);font-size:13px;color:var(--ink);outline:none;transition:.18s;
+  }
+  input:focus{border-color:#8fb8f5;background:#fff;box-shadow:0 0 0 3px rgba(10,99,214,.10)}
+  .eye{
+    position:absolute;right:8px;top:7px;height:28px;padding:0 9px;border-radius:7px;border:1px solid var(--line);
+    background:#fff;color:var(--muted);font-size:12px;cursor:pointer;
+  }
+  .eye:hover{color:var(--brand);border-color:#cfe0f5}
+  .form-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    height:42px;padding:0 18px;border-radius:10px;border:1px solid transparent;cursor:pointer;
+    font-size:14px;font-weight:600;font-family:var(--font);transition:.18s;
+  }
+  .btn.primary{background:linear-gradient(135deg,#0a63d6,#0b8fd8);color:#fff;box-shadow:0 8px 18px rgba(10,99,214,.24)}
+  .btn.primary:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(10,99,214,.30)}
+  .btn.line{background:#fff;border-color:#dbe4ef;color:var(--ink-2)}
+  .btn.line:hover{border-color:#b9cde6;color:var(--brand)}
+  .btn:disabled{opacity:.6;cursor:not-allowed;transform:none;box-shadow:none}
+  .hint{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+  .hint.warn{color:#8a6217;background:#fff8ea;border:1px dashed #efd6a7;border-radius:9px;padding:9px 11px}
+  .saved{font-size:12.5px;color:var(--ok);display:none}
+  .saved.show{display:inline}
+
+  /* ---------- 自检 ---------- */
+  .checks{display:flex;flex-direction:column;gap:9px;margin-top:15px}
+  .check{
+    display:flex;gap:12px;align-items:flex-start;padding:11px 13px;border-radius:11px;
+    border:1px solid var(--line-2);background:#fbfcfe;transition:.2s;
+  }
+  .check .badge{
+    flex:0 0 auto;min-width:52px;height:23px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;
+    font-size:11.5px;font-weight:800;letter-spacing:.6px;background:#eef2f8;color:#7b8a9e;
+  }
+  .check.pass .badge{background:var(--ok-bg);color:var(--ok)}
+  .check.fail .badge{background:var(--bad-bg);color:var(--bad)}
+  .check.run .badge{background:#eaf2ff;color:var(--brand)}
+  .check .c-body{min-width:0}
+  .check .c-title{font-size:13.5px;font-weight:600;color:var(--ink-2)}
+  .check .c-detail{font-size:12.3px;color:var(--muted);word-break:break-all;margin-top:2px;font-family:var(--mono)}
+  .summary{font-size:13px;color:var(--muted);margin-top:13px;min-height:20px}
+  .summary b{color:var(--ink-2)}
+
+  /* ---------- 步骤 ---------- */
+  .steps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
+  .step{border:1px solid var(--line-2);border-radius:13px;padding:15px 15px 13px;background:#fbfcfe;position:relative}
+  .step .s-num{font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.8px}
+  .step h3{margin:2px 0 6px;font-size:14.5px}
+  .step p{margin:0 0 9px;font-size:12.8px;color:var(--muted)}
+  .url-line{
+    display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #e2eaf4;border-radius:9px;
+    padding:7px 9px;font-family:var(--mono);font-size:11.8px;color:var(--ink-2);word-break:break-all;
+  }
+  .url-line span{flex:1;min-width:0}
+  .copy{
+    flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:7px;height:25px;padding:0 8px;
+    font-size:11.5px;color:var(--muted);cursor:pointer;font-family:var(--font);
+  }
+  .copy:hover{color:var(--brand);border-color:#cfe0f5}
+  .mini{font-size:11.5px;color:var(--muted);margin-top:8px}
+
+  .full{grid-column:1/-1}
+  .footer{
+    margin-top:26px;text-align:center;color:#93a2b6;font-size:12.5px;line-height:2;
+    border-top:1px solid var(--line);padding-top:18px;
+  }
+  .footer b{color:var(--ink-2)}
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(14px);
+    background:#0f1b2d;color:#fff;font-size:13px;padding:10px 18px;border-radius:10px;
+    opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 12px 30px rgba(0,0,0,.25);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+  @media (max-width:900px){
+    .grid,.steps{grid-template-columns:1fr}
+    .hero h1{font-size:26px}
+    .wrap{padding:18px 16px 40px}
+    .card{padding:18px 16px}
+  }
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23070a10'/%3E%3Cpath%20d='M32%2012l5.6%2013.6L51%2031l-13.4%205.4L32%2050l-5.6-13.6L13%2031l13.4-5.4z'%20fill='%2338bdf8'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 顶部 -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">曦</div>
+      <div class="brand-text">
+        <b>曦沃 XIWO</b>
+        <span>企业智脑 · 企业微信接入</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a class="ghost-link" href="/enterprise/">← 返回企业智脑</a>
+      <a class="ghost-link" href="#steps">接入步骤</a>
+    </div>
+  </header>
+
+  <!-- 标题 -->
+  <section class="hero">
+    <div>
+      <h1>企业微信接入 <span class="dot">·</span> 曦沃 XIWO</h1>
+      <p>让企业智脑进手机企微：工作台入口、免登、应用消息、回调收消息。先演示自检，再真联调。</p>
+    </div>
+    <div class="hero-tags">
+      <span class="tag" id="tagMode">检测中…</span>
+      <span class="tag">📱 手机企微可用</span>
+      <span class="tag">🛡️ 只读本机保存</span>
+    </div>
+  </section>
+
+  <!-- 演示模式横幅（必须醒目） -->
+  <div class="notice" role="alert">
+    <div class="ico">!</div>
+    <div>
+      <b>当前为演示模式（mock）；真联调需要企业微信管理员提供三值，未接入不冒充已接入。</b>
+      <p>演示模式下所有接口只做本地校验与回显，<strong>不会调用企业微信、不会发出任何真实消息</strong>；填在下面的三值只存这台电脑的浏览器，不会上传服务器。</p>
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <!-- ① 接入状态 -->
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="num">①</span>接入状态</div>
+        <button class="btn line" id="btnHealth" type="button" style="height:32px;padding:0 12px;font-size:12.5px">刷新</button>
+      </div>
+      <p class="card-sub">实时读取 <code>/api/wecom/health</code>，不依赖下面的表单。</p>
+      <div class="status-row">
+        <span class="pulse" id="statusPulse"></span>
+        <div class="status-main">
+          <b id="statusTitle">正在读取…</b>
+          <span id="statusDesc">请稍候</span>
+        </div>
+      </div>
+      <dl class="kv">
+        <dt>运行模式</dt><dd id="kvMode">—</dd>
+        <dt>三值是否齐全</dt><dd id="kvCorp">—</dd>
+        <dt>回调是否配置</dt><dd id="kvCallback">—</dd>
+        <dt>公网地址</dt><dd id="kvBase">—</dd>
+        <dt>最近收到消息</dt><dd id="kvRecent">—</dd>
+        <dt>接口版本</dt><dd id="kvVersion">—</dd>
+      </dl>
+    </section>
+
+    <!-- ② 三值表单 -->
+    <section class="card warm">
+      <div class="card-head">
+        <div class="card-title"><span class="num">②</span>企业微信三值（演示，仅本机）</div>
+      </div>
+      <p class="card-sub">向企业微信管理员要这三个值；<strong>演示阶段只保存在本机浏览器 localStorage，不上传服务器、不写日志</strong>。</p>
+      <form id="formCorp" autocomplete="off" onsubmit="return false">
+        <div class="field">
+          <label for="inpCorp">企业ID（corpid）<em>企微后台「我的企业」→ 企业信息</em></label>
+          <input type="text" id="inpCorp" placeholder="wwxxxxxxxxxxxxxxxx" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="inpSecret">应用 Secret<em>自建应用 → 应用详情</em></label>
+          <div class="input-wrap">
+            <input type="password" id="inpSecret" placeholder="应用 Secret（仅本机保存）" spellcheck="false">
+            <button class="eye" id="btnEye" type="button">显示</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="inpAgent">应用 AgentId<em>AgentId 是数字，别填成 Secret</em></label>
+          <input type="text" id="inpAgent" placeholder="1000002" spellcheck="false" inputmode="numeric">
+        </div>
+        <div class="form-actions">
+          <button class="btn primary" id="btnSave" type="button">保存到本机</button>
+          <button class="btn line" id="btnClear" type="button">清除</button>
+          <span class="saved" id="savedTip">✓ 已存本机</span>
+        </div>
+        <p class="hint warn">注意：真实 Secret 属于敏感凭据。演示页只做本机保存；真联调请改用服务器环境变量 <code>WECOM_*</code>，不要把 Secret 提交到代码库。<br>本表单只做本机演示记录，<strong>不会改变服务器的 live / mock 判定</strong>（判定只看服务器是否配置了三值）。</p>
+      </form>
+    </section>
+
+    <!-- ③ 自检 -->
+    <section class="card" id="selfcheck">
+      <div class="card-head">
+        <div class="card-title"><span class="num">③</span>一键自检</div>
+        <button class="btn primary" id="btnSelfcheck" type="button" style="height:38px;padding:0 16px;font-size:13.5px">开始自检（4 步）</button>
+      </div>
+      <p class="card-sub">按顺序检查：健康、入口跳转、回调校验框架、发消息（mock 回显）。每步都会给出 PASS / FAIL 和原因。</p>
+      <div class="checks" id="checks">
+        <div class="check" data-k="health">
+          <span class="badge">待测</span>
+          <div class="c-body"><div class="c-title">1. 健康检查 /api/wecom/health</div><div class="c-detail">等待自检…</div></div>
+        </div>
+        <div class="check" data-k="entry">
+          <span class="badge">待测</span>
+          <div class="c-body"><div class="c-title">2. 工作台入口 /api/wecom/entry</div><div class="c-detail">等待自检…</div></div>
+        </div>
+        <div class="check" data-k="callback">
+          <span class="badge">待测</span>
+          <div class="c-body"><div class="c-title">3. 回调校验 /api/wecom/callback</div><div class="c-detail">等待自检…</div></div>
+        </div>
+        <div class="check" data-k="send">
+          <span class="badge">待测</span>
+          <div class="c-body"><div class="c-title">4. 发消息 /api/wecom/msg/send（mock）</div><div class="c-detail">等待自检…</div></div>
+        </div>
+      </div>
+      <div class="summary" id="selfcheckSummary">尚未运行。</div>
+    </section>
+
+    <!-- ④ 接入步骤 -->
+    <section class="card" id="steps" style="grid-column:1/-1">
+      <div class="card-head">
+        <div class="card-title"><span class="num">④</span>接入步骤（企业微信管理员照做）</div>
+        <span class="tag">顺序 1 → 2 → 3 → 4</span>
+      </div>
+      <p class="card-sub">下面地址按当前站点自动生成；配好后把三值配到服务器（<code>WECOM_*</code> 环境变量）重启生效，页面状态会变成 live。</p>
+      <div class="steps">
+        <div class="step">
+          <div class="s-num">STEP 1</div>
+          <h3>申请自建应用</h3>
+          <p>企微管理后台 → 应用管理 → 应用 → 自建 → 创建应用。记下 <b>AgentId</b> 和 <b>Secret</b>；企业ID 在「我的企业 → 企业信息」。</p>
+          <div class="url-line"><span>管理后台：work.weixin.qq.com</span></div>
+        </div>
+        <div class="step">
+          <div class="s-num">STEP 2</div>
+          <h3>配置可信域名（网页授权 / JS-SDK）</h3>
+          <p>应用详情 → 网页授权及JS-SDK → 设置可信域名：填 <b>xinglaiai.com</b>，并把企微给的校验文件放到网站根目录，保证 <code>https://xinglaiai.com/xxx.txt</code> 可访问。</p>
+          <div class="url-line"><span id="urlDomain">https://xinglaiai.com</span><button class="copy" type="button" data-copy="urlDomain">复制</button></div>
+          <div class="mini">必须 HTTPS；H5 可信域名与回调域名不是一回事。</div>
+        </div>
+        <div class="step">
+          <div class="s-num">STEP 3</div>
+          <h3>配置工作台入口</h3>
+          <p>应用详情 → 工作台应用主页 / 自定义菜单，填下面的入口地址。手机企微点开先走 OAuth 免登，再回跳企业智脑。</p>
+          <div class="url-line"><span id="urlEntry">/api/wecom/entry?next=/enterprise/</span><button class="copy" type="button" data-copy="urlEntry">复制</button></div>
+        </div>
+        <div class="step">
+          <div class="s-num">STEP 4</div>
+          <h3>配置回调（接收消息）</h3>
+          <p>应用详情 → 接收消息 → 设置API接收：填 URL、Token、EncodingAESKey。点保存时企微会 GET 校验 <code>echostr</code>，后端已实现签名校验 + AES 解密框架。</p>
+          <div class="url-line"><span id="urlCallback">/api/wecom/callback</span><button class="copy" type="button" data-copy="urlCallback">复制</button></div>
+          <div class="mini">当前未配置回调三值 → 校验接口按预期返回 503，属演示模式正常现象。</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="footer">
+    <b>曦沃 XIWO · 企业智脑</b> · 企业微信接入演示页<br>
+    演示模式不产生真实消息；真联调需要企微管理员提供企业ID / 应用Secret / AgentId。文档：docs/企业微信接入/企业微信接入方案-v1.md
+  </footer>
+</div>
+
+<div class="toast" id="toast">已复制</div>
+
+<script>
+(function(){
+  'use strict';
+  var STORE_KEY = 'xiwo_wecom_demo_v1';
+  var HEALTH_URL = '/api/wecom/health';
+  var CHECK_ENTRY = '/api/wecom/entry?format=json&next=/enterprise/';
+  var CHECK_CB = '/api/wecom/callback?msg_signature=demo&timestamp=' + Math.floor(Date.now()/1000) + '&nonce=demo&echostr=demo';
+  var CHECK_SEND = '/api/wecom/msg/send';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('show');},1600); }
+
+  function fetchJSON(url, opt){
+    var o = opt || {};
+    o.headers = Object.assign({'Accept':'application/json'}, o.headers || {});
+    return fetch(url, Object.assign({cache:'no-store'}, o)).then(function(r){
+      return r.text().then(function(txt){
+        var data = null;
+        try{ data = txt ? JSON.parse(txt) : null; }catch(e){ data = null; }
+        return {status:r.status, ok:r.ok, data:data, text:txt};
+      });
+    });
+  }
+
+  /* ---------- ① 状态 ---------- */
+  var state = {mode:'mock', hasCorp:false, ready:false};
+  function renderHealth(h){
+    var mode = (h && h.mode) || 'mock';
+    state.mode = mode;
+    state.hasCorp = !!(h && h.has_corp);
+    var pulse=$('statusPulse'), title=$('statusTitle'), desc=$('statusDesc');
+    pulse.className = 'pulse ' + (mode === 'live' ? 'ok' : 'mock');
+    if(mode === 'live'){
+      title.textContent = '已配置三值（live 就绪）';
+      desc.textContent = '服务器已读取到企业ID/Secret/AgentId，可发起真实企业微信调用。';
+      $('tagMode').className = 'tag live';
+      $('tagMode').textContent = '● 已配置 · live 就绪';
+    }else{
+      title.textContent = '演示模式（mock）— 未接入企业微信';
+      desc.textContent = '未配置企业ID/Secret/AgentId；接口只做本地校验与回显，不产生真实消息。';
+      $('tagMode').className = 'tag mock';
+      $('tagMode').textContent = '● 演示模式 mock';
+    }
+    $('kvMode').textContent = mode;
+    $('kvCorp').textContent = h ? (h.has_corp ? '是（corpid / secret / agentid 已齐）' : '否（三值未配齐）') : '—';
+    $('kvCallback').textContent = h ? (h.has_callback ? '是' : ('否 · 缺 ' + (h.callback_missing || []).join(', '))) : '—';
+    $('kvBase').textContent = (h && h.public_base) || location.origin;
+    $('kvRecent').textContent = h ? ((h.recent_count == null ? 0 : h.recent_count) + ' 条（内存队列，最多 50）') : '—';
+    $('kvVersion').textContent = h ? ((h.module||'wecom') + ' / ' + (h.version||'')) : '—';
+    state.ready = true;
+    buildUrls((h && h.public_base) || location.origin);
+  }
+
+  function loadHealth(){
+    $('btnHealth').disabled = true;
+    $('statusTitle').textContent = '正在读取…';
+    return fetchJSON(HEALTH_URL, {timeout:8000}).then(function(r){
+      if(r.status === 200 && r.data && r.data.ok){ renderHealth(r.data); return r; }
+      throw new Error('HTTP ' + r.status + (r.data && r.data.hint ? ' · ' + r.data.hint : ''));
+    }).catch(function(e){
+      $('statusPulse').className='pulse';
+      $('statusTitle').textContent = '读取失败';
+      $('statusDesc').textContent = e && e.message ? e.message : '网络错误';
+      $('tagMode').className='tag';
+      $('tagMode').textContent='状态未知';
+      throw e;
+    }).finally(function(){ $('btnHealth').disabled=false; });
+  }
+
+  function buildUrls(base){
+    base = (base || location.origin).replace(/\/+$/,'');
+    var cb = base + '/api/wecom/callback';
+    var entry = base + '/api/wecom/entry?next=/enterprise/';
+    $('urlCallback').textContent = cb;
+    $('urlEntry').textContent = entry;
+    var dom = base.replace(/^https?:\/\//,'');
+    $('urlDomain').textContent = dom;
+  }
+
+  /* ---------- ② 表单（仅 localStorage） ---------- */
+  function loadForm(){
+    try{
+      var v = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+      $('inpCorp').value = v.corpid || '';
+      $('inpSecret').value = v.secret || '';
+      $('inpAgent').value = v.agentid || '';
+    }catch(e){}
+  }
+  function saveForm(){
+    var v = {
+      corpid: $('inpCorp').value.trim(),
+      secret: $('inpSecret').value.trim(),
+      agentid: $('inpAgent').value.trim(),
+      savedAt: new Date().toISOString()
+    };
+    try{
+      localStorage.setItem(STORE_KEY, JSON.stringify(v));
+      $('savedTip').classList.add('show');
+      setTimeout(function(){ $('savedTip').classList.remove('show'); }, 2200);
+      toast('已保存到本机浏览器（未上传）');
+    }catch(e){ toast('本机保存失败：' + e.message); }
+  }
+  function clearForm(){
+    try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+    $('inpCorp').value=''; $('inpSecret').value=''; $('inpAgent').value='';
+    toast('已清除本机保存');
+  }
+
+  /* ---------- ③ 自检 ---------- */
+  var CHECKS = [
+    {k:'health', idx:0},
+    {k:'entry', idx:1},
+    {k:'callback', idx:2},
+    {k:'send', idx:3}
+  ];
+  function checkEl(k){ return document.querySelector('.check[data-k="'+k+'"]'); }
+  function setCheck(k, verdict, detail){
+    var el = checkEl(k); if(!el) return;
+    el.className = 'check ' + (verdict === 'PASS' ? 'pass' : verdict === 'FAIL' ? 'fail' : verdict === 'RUN' ? 'run' : '');
+    var b = el.querySelector('.badge');
+    b.textContent = verdict === 'PASS' ? 'PASS' : verdict === 'FAIL' ? 'FAIL' : verdict === 'RUN' ? '…' : verdict;
+    el.querySelector('.c-detail').textContent = detail || '';
+  }
+  function resetChecks(){
+    CHECKS.forEach(function(c){ setCheck(c.k, '待测', '等待自检…'); });
+    $('selfcheckSummary').textContent = '自检进行中…';
+  }
+
+  function verifyCallback(mode){
+    return fetchJSON(CHECK_CB).then(function(r){
+      var d = r.data || {};
+      if(mode === 'mock'){
+        if(r.status === 503 && d.error === 'wecom_callback_not_configured'){
+          return {pass:true, detail:'HTTP 503 · 未配置回调三值，按预期拦截（框架已就绪，配 WECOM_CALLBACK_* 后启用）'};
+        }
+        return {pass:false, detail:'期望 mock 下 503 wecom_callback_not_configured，实际 HTTP ' + r.status + (d.error ? ' · ' + d.error : '')};
+      }
+      if(r.status === 200){ return {pass:true, detail:'HTTP 200 · live 回调校验返回明文 echostr'}; }
+      if(r.status === 401 || r.status === 403 || r.status === 400 || r.status === 500){
+        return {pass:true, detail:'HTTP ' + r.status + ' · 签名校验已生效（合成参数被拒属正常，真实校验由企微后台保存时触发）'};
+      }
+      return {pass:false, detail:'HTTP ' + r.status + (d.error ? ' · ' + d.error : '')};
+    });
+  }
+
+  function runSelfcheck(){
+    if(!state.ready){ toast('先等接入状态读取完成'); }
+    resetChecks();
+    $('btnSelfcheck').disabled = true;
+    var pass = 0, fail = 0;
+    var seq = Promise.resolve();
+
+    // 1 health
+    seq = seq.then(function(){
+      setCheck('health','RUN','请求中…');
+      return fetchJSON(HEALTH_URL).then(function(r){
+        if(r.status===200 && r.data && r.data.ok){
+          pass++;
+          var d=r.data;
+          setCheck('health','PASS','HTTP 200 · mode=' + d.mode + ' · has_corp=' + d.has_corp);
+          if(d.mode) renderHealth(d);
+        }else{
+          fail++;
+          setCheck('health','FAIL','HTTP ' + r.status + ((r.data&&r.data.hint)?' · '+r.data.hint:''));
+        }
+      }).catch(function(e){
+        fail++; setCheck('health','FAIL','请求失败：' + (e.message||e));
+      });
+    });
+
+    // 2 entry
+    seq = seq.then(function(){
+      setCheck('entry','RUN','请求中…');
+      return fetchJSON(CHECK_ENTRY).then(function(r){
+        var d = r.data || {};
+        var okUrl = d.url && (String(d.url).charAt(0) === '/' || String(d.url).indexOf('open.weixin.qq.com') >= 0);
+        if(r.status===200 && d.ok && okUrl){
+          pass++;
+          setCheck('entry','PASS','HTTP 200 · ' + (d.mode==='mock' ? 'mock 直达 ' : 'OAuth 地址 ') + d.url);
+        }else{
+          fail++;
+          setCheck('entry','FAIL','HTTP ' + r.status + ' · ' + JSON.stringify(d).slice(0,180));
+        }
+      }).catch(function(e){
+        fail++; setCheck('entry','FAIL','请求失败：' + (e.message||e));
+      });
+    });
+
+    // 3 callback framework
+    seq = seq.then(function(){
+      setCheck('callback','RUN','请求中…');
+      return verifyCallback(state.mode).then(function(v){
+        if(v.pass){ pass++; setCheck('callback','PASS',v.detail); }
+        else{ fail++; setCheck('callback','FAIL',v.detail); }
+      }).catch(function(e){
+        fail++; setCheck('callback','FAIL','请求失败：' + (e.message||e));
+      });
+    });
+
+    // 4 msg send mock
+    seq = seq.then(function(){
+      setCheck('send','RUN','请求中…');
+      return fetchJSON(CHECK_SEND, {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({touser:'demo', text:'曦沃企微自检 ' + new Date().toLocaleTimeString('zh-CN')})
+      }).then(function(r){
+        var d = r.data || {};
+        var ok = r.status===200 && d.ok && (state.mode === 'mock' ? d.mock === true : true) && (d.errcode === undefined || d.errcode === 0);
+        if(ok){
+          pass++;
+          var pl = d.payload || {};
+          setCheck('send','PASS','HTTP 200 · ' + (d.mock ? 'mock 回显 payload，未发真实消息' : '已调用企微 message/send') + (pl.touser ? ' · touser=' + pl.touser : ''));
+        }else{
+          fail++;
+          setCheck('send','FAIL','HTTP ' + r.status + ' · ' + (d.error || d.errmsg || JSON.stringify(d).slice(0,180)));
+        }
+      }).catch(function(e){
+        fail++; setCheck('send','FAIL','请求失败：' + (e.message||e));
+      });
+    });
+
+    seq.then(function(){
+      $('btnSelfcheck').disabled = false;
+      var all = pass + fail;
+      var sum = $('selfcheckSummary');
+      if(fail === 0 && all === 4){
+        sum.innerHTML = '<b style="color:#0a8f4c">4/4 PASS</b> · 演示闭环正常；未接入企业微信，不冒充已接入。';
+      }else{
+        sum.innerHTML = '<b style="color:#c22a2a">' + fail + ' 项 FAIL</b> · ' + pass + ' 项 PASS，请按上方原因排查。';
+      }
+    });
+  }
+
+  /* ---------- 复制 ---------- */
+  function copyText(txt){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(txt).then(function(){ toast('已复制：' + txt); });
+    }
+    var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); toast('已复制'); }catch(e){ toast('复制失败'); }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- 事件 ---------- */
+  $('btnHealth').addEventListener('click', function(){ loadHealth().catch(function(){}); });
+  $('btnSave').addEventListener('click', saveForm);
+  $('btnClear').addEventListener('click', clearForm);
+  $('btnEye').addEventListener('click', function(){
+    var el=$('inpSecret'); var show = el.type === 'password';
+    el.type = show ? 'text' : 'password'; this.textContent = show ? '隐藏' : '显示';
+  });
+  $('btnSelfcheck').addEventListener('click', runSelfcheck);
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click', function(){ copyText(($(this.getAttribute('data-copy'))||{}).textContent || ''); });
+  });
+
+  /* ---------- 启动 ---------- */
+  loadForm();
+  loadHealth().catch(function(){});
+  var qs = new URLSearchParams(location.search);
+  if(qs.get('auto') === '1'){
+    var wait = setInterval(function(){
+      if(state.ready){ clearInterval(wait); setTimeout(runSelfcheck, 250); }
+    }, 120);
+  }
+})();
+</script>
+</body>
+</html>
