@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page="store">
+<head><meta name="robots" content="noindex,nofollow"><meta name="googlebot" content="noindex,nofollow">
+<meta charset="UTF-8">
+<!--xl-theme-start-->
+<script>(function(){try{var k="xl_theme",v=localStorage.getItem(k),m=(v==="dark"||v==="light"||v==="auto")?v:"auto",q=window.matchMedia?window.matchMedia("(prefers-color-scheme: light)"):null,t=(m==="auto")?((q&&q.matches)?"light":"dark"):m,d=document.documentElement;d.setAttribute("data-theme",t);d.setAttribute("data-theme-mode",m);d.style.colorScheme=t}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>商家主页 - 星籁AI</title>
+<meta name="description" content="商家服务、价格、地址与电话，一键拨号、导航到店、在线留资。">
+<meta name="keywords" content="本地服务,商家主页,电话,地址,价格">
+<meta name="theme-color" content="#0e1f1c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="星籁AI">
+<meta property="og:title" content="商家主页 - 星籁AI">
+<meta property="og:description" content="商家服务、价格、地址与电话，一键拨号、导航到店、在线留资。">
+<meta property="og:url" content="https://xinglaiai.com/ai-nav/store/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://xinglaiai.com/ai-nav/store/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1f1c'/%3E%3Cpath d='M18 40c8-16 20-16 28 0' fill='none' stroke='%23f5b942' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f5f2ec; --card:#ffffff; --ink:#10201d; --muted:#63706c;
+    --line:#e6e1d7; --brand:#0e5c52; --brand-2:#0b3d38; --accent:#c47a12;
+    --accent-soft:#fdf3e0; --danger:#b42318; --ok:#0f7b5f;
+    --shadow:0 14px 40px rgba(16,32,29,.10);
+    --radius:18px; --maxw:720px;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;overflow-x:hidden}
+  body{
+    background:var(--bg); color:var(--ink); font-family:var(--sans);
+    font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased;
+    /* 底部留资条默认收起为 61px 一行；展开时由 JS 量高后同步，正文永不被压住 */
+    padding-bottom:calc(var(--leadbar-h, 0px) + 14px + env(safe-area-inset-bottom));
+    transition:padding-bottom .3s cubic-bezier(.4,0,.2,1);
+  }
+  body.loaded{padding-bottom:calc(var(--leadbar-h, 0px) + 14px + env(safe-area-inset-bottom))}
+  /* 站壳（site-shell.css）会给 body 另设 transition，这里用更高优先级保留外壳动效并补上留资条让位动画 */
+  html.xl-shell.xl-shell-ready body.loaded{
+    padding-bottom:calc(var(--leadbar-h, 0px) + 14px + env(safe-area-inset-bottom));
+    transition:margin-left .22s cubic-bezier(.4,0,.2,1),padding-bottom .32s cubic-bezier(.4,0,.2,1);
+  }
+  button,input,textarea{font:inherit;color:inherit}
+  button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  [hidden]{display:none !important}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 14px}
+  .skeleton-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .loading{display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--muted)}
+  .spinner{width:32px;height:32px;border:3px solid #dcd6ca;border-top-color:var(--brand);border-radius:50%;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .state-screen{min-height:100vh;display:none;align-items:center;justify-content:center;padding:28px 18px}
+  .state-screen.show{display:flex}
+  .state-card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px 24px;text-align:center;box-shadow:var(--shadow)}
+  .state-icon{font-size:40px;line-height:1;margin-bottom:10px}
+  .state-card h1{font-size:21px;margin:0 0 8px}
+  .state-card p{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .state-card .btn{width:100%}
+  .app{display:none;padding-top:14px}
+  .app.show{display:block}
+  /* hero */
+  .hero{position:relative;overflow:hidden;border-radius:26px;background:
+    radial-gradient(120% 120% at 92% 0%,#1d6b5f 0%,#0e1f1c 52%,#0a1715 100%);
+    color:#f8f4ea;padding:22px 18px 18px;box-shadow:0 18px 46px rgba(14,31,28,.28)}
+  .hero:after{content:"";position:absolute;right:-54px;top:-64px;width:190px;height:190px;border-radius:50%;
+    background:radial-gradient(circle,rgba(245,185,66,.26),rgba(245,185,66,0) 70%);pointer-events:none}
+  .hero-top{display:flex;align-items:center;gap:12px;min-width:0}
+  .logo{flex:0 0 52px;width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+    font-size:23px;font-weight:800;color:#10201d;background:linear-gradient(145deg,#f7cf7c,#e8a94b);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+  .hero-head{min-width:0;flex:1}
+  .hero h1{font-size:25px;line-height:1.25;margin:0;letter-spacing:.3px;overflow-wrap:anywhere}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+  .tag{font-size:11.5px;line-height:1;padding:6px 9px;border-radius:999px;background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.16);color:#f3e7ca;white-space:nowrap}
+  .tag.local{background:rgba(245,185,66,.16);border-color:rgba(245,185,66,.3);color:#ffd98d}
+  .hero-intro{margin:13px 0 15px;font-size:14.5px;line-height:1.7;color:#e8e2d5;overflow-wrap:anywhere}
+  .hero-intro:empty{display:none}
+  .quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .quick-btn{min-height:62px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.09);
+    color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 4px;
+    font-size:14px;font-weight:600;transition:transform .15s ease,background .15s ease}
+  .quick-btn:active{transform:scale(.97)}
+  .quick-btn .ico{font-size:20px;line-height:1.1}
+  .quick-btn.primary{background:linear-gradient(145deg,#f7cf7c,#e8a94b);color:#221707;border-color:transparent}
+  .quick-btn.ghost{background:rgba(255,255,255,.06)}
+  .hero-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-size:12px;color:#b9c5bf}
+  .status{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .dot{width:7px;height:7px;border-radius:50%;background:#7d8a84;box-shadow:0 0 0 3px rgba(255,255,255,.06)}
+  .dot.open{background:#54d3a5;box-shadow:0 0 0 3px rgba(84,211,165,.16)}
+  .dot.closed{background:#f0a35e}
+  .share{background:none;border:0;color:#ffd98d;font-size:12.5px;padding:8px 2px;min-height:44px}
+  /* cards */
+  .section{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 16px;box-shadow:0 6px 18px rgba(16,32,29,.04)}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .sec-head h2{font-size:17px;margin:0;letter-spacing:.4px}
+  .sec-head .sub{font-size:12px;color:var(--muted);white-space:nowrap}
+  .promo{position:relative;overflow:hidden;margin-top:14px;border-radius:var(--radius);padding:15px 16px 15px 17px;
+    background:linear-gradient(120deg,#fff4df,#fde7c1);border:1px solid #f1d7a8;color:#5c3a07;
+    display:flex;gap:12px;align-items:flex-start}
+  .promo:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#e8a94b,#c47a12)}
+  .promo .pico{font-size:22px;line-height:1.2}
+  .promo .ptxt{min-width:0}
+  .promo b{display:block;font-size:14px;margin-bottom:2px;letter-spacing:.5px}
+  .promo p{margin:0;font-size:13.5px;line-height:1.6;overflow-wrap:anywhere}
+  /* services */
+  .svc{border:1px solid var(--line);border-radius:14px;background:#fffdf9;overflow:hidden}
+  .svc + .svc{margin-top:9px}
+  .svc summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 13px;min-height:56px;cursor:pointer}
+  .svc summary::-webkit-details-marker{display:none}
+  .svc .sname{flex:1;min-width:0;font-weight:650;font-size:15px;overflow-wrap:anywhere}
+  .svc .price{font-size:15px;font-weight:750;color:var(--accent);white-space:nowrap}
+  .svc .chev{flex:0 0 auto;width:20px;height:20px;color:#9a958a;transition:transform .2s ease}
+  .svc[open] .chev{transform:rotate(180deg)}
+  .svc .sdesc{padding:0 13px 13px;font-size:13.5px;color:var(--muted);line-height:1.7;overflow-wrap:anywhere}
+  .empty{font-size:13.5px;color:var(--muted);padding:10px 2px;text-align:center}
+  /* photos */
+  .photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .photos.single{grid-template-columns:1fr}
+  .photos.photos-default{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .photo{position:relative;border-radius:12px;overflow:hidden;background:#ece7dc;aspect-ratio:4/3}
+  .photo img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+  .photo:active img{transform:scale(1.02)}
+  .photo .ph-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:5px;padding:10px;text-align:center;color:#8a8377;font-size:12px;line-height:1.45;
+    background:linear-gradient(140deg,#f2ede3,#e8e1d4)}
+  .photo .ph-fallback .ph-ico{font-size:19px;line-height:1}
+  .photo.failed .ph-fallback{color:#6f6248;background:linear-gradient(140deg,#f7f2e8,#efe7d8)}
+  .photo .ph-tag{position:absolute;left:8px;top:8px;z-index:2;font-size:10px;line-height:1;padding:4px 7px;border-radius:999px;
+    background:rgba(255,255,255,.92);color:#5c6a64;border:1px solid rgba(16,32,29,.08)}
+  .photo-note{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.6;display:flex;gap:6px;align-items:flex-start}
+  .photo-note .pn-ico{flex:0 0 auto;line-height:1.4}
+  .photo-note a,.photo-note button{color:var(--brand);font-weight:650;text-decoration:underline;text-underline-offset:2px;
+    background:none;border:0;padding:0;font-size:12px;min-height:0;display:inline;cursor:pointer}
+  /* info */
+  .info-row{display:flex;gap:11px;padding:11px 0;border-bottom:1px dashed #ece7dc;min-width:0}
+  .info-row:last-child{border-bottom:0;padding-bottom:2px}
+  .info-ico{flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:#f2eee5;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .info-body{min-width:0;flex:1}
+  .info-label{font-size:11.5px;color:var(--muted);line-height:1.3;margin-bottom:2px}
+  .info-value{font-size:14.5px;font-weight:600;line-height:1.55;overflow-wrap:anywhere}
+  .info-value.small{font-weight:500;font-size:13px;color:var(--muted)}
+  .map-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .map-link{min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:11px;
+    background:#f1f7f4;border:1px solid #d7e7df;color:var(--brand);font-size:13px;font-weight:650}
+  .map-link.baidu{background:#f2f6ff;border-color:#d9e3fb;color:#2456b3}
+  .copy-mini{margin-left:auto;border:0;background:none;color:var(--brand);font-size:12px;padding:8px;min-height:44px;display:inline-flex;align-items:center}
+  /* footer */
+  .foot{text-align:center;color:#8a938f;font-size:11.5px;line-height:1.8;padding:20px 12px 8px}
+  .foot a{color:#63706c;text-decoration:underline;text-underline-offset:2px}
+  /* fixed lead —— 默认收起为一行紧凑条（含内边距总高约 61px ≤64px），点开为完整留资表单 */
+  .leadbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid #e3ded3;
+    box-shadow:0 -10px 30px rgba(16,32,29,.08);padding:6px 0 calc(6px + env(safe-area-inset-bottom));display:none}
+  .leadbar.show{display:block}
+  .leadbar-in{max-width:var(--maxw);margin:0 auto;padding:0 10px}
+  .leadbar-row{display:flex;align-items:stretch;gap:6px}
+  .leadbar-toggle{flex:1 1 auto;min-width:0;min-height:48px;display:flex;align-items:center;gap:10px;
+    padding:3px 6px 3px 2px;border:0;border-radius:13px;background:transparent;text-align:left;
+    transition:background .15s ease}
+  .leadbar-toggle:hover{background:#f4f1ea}
+  .leadbar-toggle:active{background:#ece7dc}
+  .leadbar-toggle:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .lb-ico{flex:0 0 auto;width:36px;height:36px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;
+    font-size:17px;background:linear-gradient(145deg,#e9f5f0,#d6ece3);color:#0e5c52}
+  .lb-txt{min-width:0;flex:1;display:flex;flex-direction:column;line-height:1.24}
+  .lb-txt b{font-size:14.5px;font-weight:750;color:var(--ink);letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lb-txt small{font-size:11.5px;color:#5f6b65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  .lb-chev{flex:0 0 auto;width:18px;height:18px;color:#7d8880;transition:transform .26s ease}
+  .leadbar.open .lb-chev{transform:rotate(180deg)}
+  .leadbar-close{flex:0 0 44px;width:44px;min-height:48px;border:0;border-radius:13px;background:transparent;
+    color:#7d8880;font-size:22px;line-height:1;display:inline-flex;align-items:center;justify-content:center;
+    transition:background .15s ease,color .15s ease}
+  .leadbar-close:hover{background:#f4f1ea;color:#46524c}
+  .leadbar-close:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .leadbar-panel{max-height:0;opacity:0;visibility:hidden;overflow:hidden;transform:translateY(6px);
+    transition:max-height .32s cubic-bezier(.4,0,.2,1),opacity .2s ease,transform .32s cubic-bezier(.4,0,.2,1),
+      visibility 0s linear .32s}
+  .leadbar.open .leadbar-panel{max-height:min(430px,66vh);opacity:1;visibility:visible;transform:none;
+    overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    transition:max-height .32s cubic-bezier(.4,0,.2,1),opacity .22s ease .05s,transform .32s cubic-bezier(.4,0,.2,1),
+      visibility 0s}
+  .leadbar-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;
+    font-size:12.5px;color:var(--muted);margin:9px 2px 8px}
+  .leadbar-title b{color:var(--ink);font-size:13px}
+  .leadbar-title span{font-size:11px;color:#68736d}
+  .lead-row{display:flex;gap:8px}
+  .lead-input{min-width:0;flex:1;height:48px;border:1px solid #dcd6ca;border-radius:12px;background:#fff;padding:0 12px;
+    font-size:16px;outline:none;transition:border .15s ease,box-shadow .15s ease}
+  .lead-input::placeholder{color:#8f887c}
+  .lead-input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(14,92,82,.1)}
+  .lead-input.invalid{border-color:var(--danger);box-shadow:0 0 0 3px rgba(180,35,24,.12)}
+  .lead-submit{flex:0 0 104px;height:48px;border-radius:12px;border:0;background:linear-gradient(145deg,#167c6c,#0e5c52);
+    color:#fff;font-size:15px;font-weight:750;box-shadow:0 6px 16px rgba(14,92,82,.22)}
+  .lead-submit:disabled{opacity:.6}
+  .need{margin-top:7px;height:44px;font-size:14px;background:#fbf9f4}
+  .lead-fine{margin-top:7px;margin-bottom:2px;font-size:10.5px;color:#68736d;line-height:1.5;display:flex;gap:6px;align-items:center}
+  .lead-fine .lock{flex:0 0 auto}
+  .lead-captcha{display:flex;align-items:center;gap:8px;margin-top:7px}
+  .captcha-q{font-size:13px;color:var(--ink);font-weight:650;white-space:nowrap}
+  .captcha-input{flex:1;height:44px;font-size:15px;background:#fbf9f4}
+  .captcha-refresh{flex:0 0 44px;width:44px;height:44px;border:1px solid #dcd6ca;border-radius:11px;background:#fff;font-size:17px;color:var(--muted);line-height:1}
+  .hours-table{margin-top:9px;border:1px solid #ece7dc;border-radius:11px;overflow:hidden;font-size:12.5px}
+  .hours-row{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;border-bottom:1px solid #f2eee5}
+  .hours-row:last-child{border-bottom:0}
+  .hours-row.today{background:#f1f7f4;font-weight:650}
+  .hours-day{color:var(--muted);flex:0 0 42px}
+  .hours-time{text-align:right;overflow-wrap:anywhere}
+  .lead-success{display:none;align-items:center;gap:11px;padding:12px 2px 10px;min-height:64px}
+  .lead-success .ok-ico{flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:#e7f6ef;color:var(--ok);
+    display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800}
+  .lead-success b{display:block;font-size:14.5px}
+  .lead-success p{margin:1px 0 0;font-size:12px;color:var(--muted)}
+  .lead-success .again{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:10px;min-height:44px;padding:0 10px;font-size:12px;color:var(--muted)}
+  /* modal / lightbox */
+  .modal{position:fixed;inset:0;z-index:80;background:rgba(9,18,16,.56);display:none;align-items:flex-end;justify-content:center;padding:0}
+  .modal.show{display:flex}
+  .modal-card{width:100%;max-width:var(--maxw);background:#fff;border-radius:22px 22px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));
+    box-shadow:0 -18px 50px rgba(0,0,0,.2);animation:up .22s ease}
+  @keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+  .modal-card h3{margin:0 0 6px;font-size:18px}
+  .modal-card p{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+  .wx-id{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f5f2ec;border:1px dashed #d8d1c3;
+    border-radius:12px;padding:12px 13px;font-size:16px;font-weight:700;overflow-wrap:anywhere}
+  .modal-actions{display:flex;gap:9px;margin-top:14px}
+  .modal-actions .btn{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700}
+  .modal-actions .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .lightbox{position:fixed;inset:0;z-index:90;background:rgba(5,10,9,.92);display:none;align-items:center;justify-content:center;padding:14px}
+  .lightbox.show{display:flex}
+  .lightbox img{max-width:100%;max-height:88vh;width:auto;height:auto;border-radius:8px}
+  .lightbox .close{position:absolute;right:14px;top:calc(12px + env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;
+    border:0;background:rgba(255,255,255,.16);color:#fff;font-size:22px}
+  .toast{position:fixed;left:50%;bottom:calc(var(--leadbar-h, 0px) + 16px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);
+    background:rgba(16,32,29,.94);color:#fff;font-size:13px;padding:10px 15px;border-radius:999px;opacity:0;pointer-events:none;
+    transition:opacity .2s ease,transform .2s ease;z-index:100;max-width:calc(100% - 28px);text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (min-width:560px){
+    .hero{padding:26px 24px 20px;border-radius:30px}
+    .hero h1{font-size:30px}
+    .quick-btn{min-height:68px;font-size:15px}
+    .section{padding:20px 20px}
+    .photos{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .photos.single{grid-template-columns:1fr}
+    .photos.photos-default{grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+<link rel="stylesheet" href="../assets/theme-light.css">
+<script defer src="../assets/theme.js"></script>
+<style id="xl-store-theme">
+/* 星籁 AI · 商家主页（store）双主题
+ * store 天生浅色：浅色为默认设计，这里只补深色模式与少量浅色兜底。
+ */
+html[data-theme="light"] body{background:var(--bg)}
+html[data-theme="dark"] body{background:var(--bg)}
+html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f5f2ec;--card:#ffffff;--ink:#10201d;--muted:#63706c;--line:#e6e1d7;
+  --brand:#0e5c52;--brand-2:#0b3d38;--accent:#c47a12;--accent-soft:#fdf3e0;
+  --danger:#b42318;--ok:#0f7b5f;--shadow:0 14px 40px rgba(16,32,29,.10);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0d1412;--card:#151e1b;--ink:#e9f1ed;--muted:#9db0a9;--line:#28332e;
+  --brand:#3bb8a2;--brand-2:#1b6b60;--accent:#e2a94e;--accent-soft:#332a1a;
+  --danger:#f87171;--ok:#34d399;--shadow:0 14px 40px rgba(0,0,0,.45);
+}
+html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+html[data-theme="dark"] .skeleton-page{background:var(--bg)}
+html[data-theme="dark"] .state-card{background:var(--card);color:var(--ink)}
+html[data-theme="dark"] .section{background:var(--card);border-color:var(--line);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+html[data-theme="dark"] .svc{background:#182220;border-color:var(--line)}
+html[data-theme="dark"] .svc .chev{color:#8a9a94}
+html[data-theme="dark"] .promo{background:linear-gradient(120deg,#2a2417,#33301c);border-color:#3d3522}
+html[data-theme="dark"] .photo{background:#1e2925}
+html[data-theme="dark"] .photo .ph-fallback{color:#8b9a94}
+html[data-theme="dark"] .info-row{border-bottom-color:#2a352f}
+html[data-theme="dark"] .info-ico{background:#1f2a26}
+html[data-theme="dark"] .map-link{background:#16241f;border-color:#274438;color:#7fd8c4}
+html[data-theme="dark"] .map-link.baidu{background:#16202e;border-color:#283a55;color:#93b4f0}
+html[data-theme="dark"] .foot{color:#8b9a94}
+html[data-theme="dark"] .foot a{color:#9db0a9}
+html[data-theme="dark"] .leadbar{background:rgba(18,26,23,.96);border-top-color:#2a352f}
+html[data-theme="dark"] .leadbar-title span{color:#9aa8a2}
+html[data-theme="dark"] .lead-input{background:#141d1a;border-color:#2d3a34;color:var(--ink)}
+html[data-theme="dark"] .lead-input::placeholder{color:#7f8f88}
+html[data-theme="dark"] .lead-input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(59,184,162,.16)}
+html[data-theme="dark"] .need,
+html[data-theme="dark"] .captcha-input{background:#141d1a;border-color:#2d3a34;color:var(--ink)}
+html[data-theme="dark"] .captcha-refresh{background:#141d1a;border-color:#2d3a34;color:var(--muted)}
+html[data-theme="dark"] .hours-table{border-color:#2a352f}
+html[data-theme="dark"] .hours-row{border-bottom-color:#232d28}
+html[data-theme="dark"] .hours-row.today{background:#1b2a24}
+html[data-theme="dark"] .lead-success .ok-ico{background:#123227}
+html[data-theme="dark"] .lead-success .again{background:#182220;border-color:#2d3a34;color:var(--muted)}
+html[data-theme="dark"] .modal{background:rgba(3,8,6,.72)}
+html[data-theme="dark"] .modal-card{background:#151e1b;color:var(--ink);box-shadow:0 -18px 50px rgba(0,0,0,.55)}
+html[data-theme="dark"] .wx-id{background:#141d1a;border-color:#2d3a34}
+html[data-theme="dark"] .modal-actions .btn{background:#1a2420;border-color:#2d3a34;color:var(--ink)}
+html[data-theme="dark"] .modal-actions .btn.primary{background:var(--brand);border-color:var(--brand);color:#04120f}
+html[data-theme="dark"] .spinner{border-color:#2d3a34;border-top-color:var(--brand)}
+html[data-theme="dark"] .dot{background:#6c7d76;box-shadow:0 0 0 3px rgba(255,255,255,.06)}
+html[data-theme="dark"] .skeleton{background:linear-gradient(90deg,#182220,#22302a,#182220)}
+html[data-theme="dark"] #stateBtn{background:var(--brand) !important;color:#04120f !important}
+
+</style>
+<!--xl-theme-end-->
+<link rel="stylesheet" href="../assets/site-shell.css?v=20261124e">
+</head>
+<body>
+
+<div class="skeleton-page" id="loadingView">
+  <div class="loading"><div class="spinner"></div><div>正在打开商家主页…</div></div>
+</div>
+
+<div class="state-screen" id="stateView">
+  <div class="state-card">
+    <div class="state-icon" id="stateIcon">🏪</div>
+    <h1 id="stateTitle">页面打不开</h1>
+    <p id="stateDesc">请检查链接是否完整，或稍后重试。</p>
+    <a class="btn" id="stateBtn" href="https://xinglaiai.com/ai-nav/" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:#0e5c52;color:#fff;font-weight:700" rel="noopener noreferrer">打开星籁AI</a>
+  </div>
+</div>
+
+<main class="app" id="app">
+  <div class="wrap">
+
+    <section class="hero" aria-labelledby="storeName">
+      <div class="hero-top">
+        <div class="logo" id="storeLogo" aria-hidden="true">店</div>
+        <div class="hero-head">
+          <h1 id="storeName">商家主页</h1>
+          <div class="tags" id="storeTags"></div>
+        </div>
+      </div>
+      <p class="hero-intro" id="storeIntro"></p>
+      <div class="quick">
+        <a class="quick-btn primary" id="callBtn" href="tel:">
+          <span class="ico" aria-hidden="true">📞</span><span>一键拨号</span>
+        </a>
+        <a class="quick-btn" id="navBtn" href="#" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">🧭</span><span>导航到店</span>
+        </a>
+        <button class="quick-btn ghost" id="wechatBtn" type="button">
+          <span class="ico" aria-hidden="true">💬</span><span>加微信</span>
+        </button>
+      </div>
+      <div class="hero-foot">
+        <span class="status"><i class="dot" id="openDot"></i><span id="openText">营业时间以商家为准</span></span>
+        <button class="share" id="shareBtn" type="button">↗ 分享给朋友</button>
+      </div>
+    </section>
+
+    <div class="promo" id="promoBox" hidden>
+      <div class="pico" aria-hidden="true">🎁</div>
+      <div class="ptxt"><b>本店优惠</b><p id="promoText"></p></div>
+    </div>
+
+    <section class="section" aria-labelledby="svcTitle">
+      <div class="sec-head"><h2 id="svcTitle">服务与价格</h2><span class="sub" id="svcCount"></span></div>
+      <div id="serviceList"></div>
+    </section>
+
+    <section class="section" id="photoSection" aria-labelledby="photoTitle" hidden>
+      <div class="sec-head"><h2 id="photoTitle">门店实拍</h2><span class="sub">点击查看大图</span></div>
+      <div class="photos" id="photoGrid"></div>
+    </section>
+
+    <section class="section" aria-labelledby="infoTitle">
+      <div class="sec-head"><h2 id="infoTitle">联系与到店</h2><span class="sub">到店前建议先电话确认</span></div>
+      <div class="info-row">
+        <div class="info-ico" aria-hidden="true">📍</div>
+        <div class="info-body">
+          <div class="info-label">门店地址</div>
+          <div class="info-value" id="addrText">—</div>
+          <div class="map-links" id="mapLinks"></div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-ico" aria-hidden="true">🕘</div>
+        <div class="info-body">
+          <div class="info-label">营业时间</div>
+          <div class="info-value" id="hoursText">以商家实际营业时间为准</div>
+          <div class="hours-table" id="hoursTable" hidden></div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-ico" aria-hidden="true">📞</div>
+        <div class="info-body">
+          <div class="info-label">联系电话</div>
+          <div class="info-value" id="phoneText">—</div>
+        </div>
+      </div>
+      <div class="info-row" id="wechatRow" hidden>
+        <div class="info-ico" aria-hidden="true">💬</div>
+        <div class="info-body">
+          <div class="info-label">微信</div>
+          <div class="info-value" id="wechatText">—</div>
+        </div>
+      </div>
+    </section>
+
+    <p class="foot">
+      本页由 <a href="https://xinglaiai.com/ai-nav/" target="_blank" rel="noopener">星籁AI</a> 为商家生成 · 信息由商家提供<br>
+      请勿向陌生人转账，服务前请核实商家身份
+    </p>
+  </div>
+</main>
+
+<div class="leadbar" id="leadBar" role="region" aria-label="在线留资">
+  <div class="leadbar-in">
+    <div class="leadbar-row">
+      <button class="leadbar-toggle" id="leadToggle" type="button" aria-expanded="false" aria-controls="leadPanel"
+              aria-label="展开留资表单，30 秒留下电话，商家电话回访">
+        <span class="lb-ico" aria-hidden="true">📞</span>
+        <span class="lb-txt"><b>立即咨询 · 30 秒留资</b><small>免费 · 商家电话回访，仅用于联系</small></span>
+        <svg class="lb-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 12.4 10 7.4l5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="leadbar-close" id="leadClose" type="button"
+              aria-label="关闭留资栏，24 小时内不再显示" title="关闭（24 小时内不再显示）">×</button>
+    </div>
+    <div class="leadbar-panel" id="leadPanel">
+      <div class="leadbar-title"><b>留个电话，商家尽快联系你</b><span>免费 · 不收取任何费用</span></div>
+      <form id="leadForm" novalidate>
+        <div class="lead-row">
+          <input class="lead-input" id="leadPhone" type="tel" inputmode="tel" autocomplete="tel"
+                 maxlength="20" placeholder="请输入手机号" aria-label="手机号" required>
+          <button class="lead-submit" id="leadSubmit" type="submit">提交</button>
+        </div>
+        <input class="lead-input need" id="leadNeed" type="text" maxlength="200"
+               placeholder="想咨询什么？（选填，如：保洁 3 小时）" aria-label="需求（选填）">
+        <div class="lead-captcha">
+          <span class="captcha-q" id="captchaQuestion" aria-live="polite">验证码加载中…</span>
+          <input class="lead-input captcha-input" id="leadCaptchaAnswer" type="text" inputmode="numeric"
+                 maxlength="3" placeholder="请输入答案" autocomplete="off" aria-label="数学验证码答案">
+          <button class="captcha-refresh" id="captchaRefresh" type="button" aria-label="换一道验证码" title="换一题">↻</button>
+        </div>
+        <div class="lead-fine"><span class="lock" aria-hidden="true">🔒</span><span>仅用于商家联系你，不会公开展示；提交即表示同意商家致电</span></div>
+      </form>
+      <div class="lead-success" id="leadSuccess">
+        <div class="ok-ico" aria-hidden="true">✓</div>
+        <div><b>提交成功，商家会尽快联系你</b><p id="leadSuccessPhone">请保持电话畅通</p></div>
+        <button class="again" id="againBtn" type="button">再留一条</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="wxModal" role="dialog" aria-modal="true" aria-labelledby="wxTitle">
+  <div class="modal-card">
+    <h3 id="wxTitle">加商家微信</h3>
+    <p>复制微信号，打开微信搜索添加；也可直接拨打电话。</p>
+    <div class="wx-id"><span id="wxId">—</span><button class="copy-mini" id="copyWx" type="button">复制</button></div>
+    <div class="modal-actions">
+      <button class="btn" id="wxClose" type="button">关闭</button>
+      <a class="btn primary" id="wxCall" href="tel:">拨打电话</a>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="查看大图">
+  <button class="close" id="lightboxClose" type="button" aria-label="关闭">×</button>
+  <img id="lightboxImg" alt="门店实拍大图">
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><div style="padding:20px;text-align:center">请开启 JavaScript 查看商家主页，或直接拨打商家电话。</div></noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var qs = new URLSearchParams(location.search);
+  var slug = (qs.get('slug') || '').trim();
+  var API = (location.hostname === 'xinglaiai.com' || /\.xinglaiai\.com$/.test(location.hostname))
+    ? '/ai-nav/api' : 'https://xinglaiai.com/ai-nav/api';
+  var PAGE_URL = 'https://xinglaiai.com/ai-nav/store/?slug=' + encodeURIComponent(slug);
+  var data = null;
+  var captchaToken = '';
+  var toastTimer = null;
+  var leadSubmitting = false;
+  var leadbarRO = null;
+  var leadbarSafeBottom = -1;
+  var leadbarResizeTimer = null;
+  var LEAD_CLOSED_KEY = 'xl_store_lead_closed';
+  var LEAD_CLOSED_MS = 24 * 60 * 60 * 1000;
+  /* 默认相册：商家未上传实拍时显示的纯色/图标示意图（不占用额外图片文件，内联 SVG） */
+  var PHOTO_FAIL_TEXT = '图片加载失败，可联系我们看实拍';
+  var ALBUM_ICONS = {
+    home: '<path d="M3 10.7 12 3l9 7.7"/><path d="M5.4 9.2V21h13.2V9.2"/><path d="M9.4 21v-6.2h5.2V21"/>',
+    sparkle: '<path d="M12 3.2v3.4M12 17.4v3.4M3.2 12h3.4M17.4 12h3.4M6.2 6.2l2.4 2.4M15.4 15.4l2.4 2.4M17.8 6.2l-2.4 2.4M8.6 15.4l-2.4 2.4"/>',
+    bucket: '<path d="M5.2 9h13.6l-1.5 10.4a1.8 1.8 0 0 1-1.8 1.6H8.5a1.8 1.8 0 0 1-1.8-1.6L5.2 9Z"/><path d="M8.6 9V7.2a3.4 3.4 0 0 1 6.8 0V9"/>',
+    team: '<circle cx="9" cy="8.2" r="3.1"/><path d="M3.6 20v-1.5a4.7 4.7 0 0 1 4.7-4.7h1.4a4.7 4.7 0 0 1 4.7 4.7V20"/><circle cx="17" cy="9.2" r="2.5"/><path d="M15.8 14.1h1a3.9 3.9 0 0 1 3.9 3.9v2"/>'
+  };
+  var DEFAULT_ALBUM = [
+    { label: '门店环境', icon: 'home' },
+    { label: '服务现场', icon: 'sparkle' },
+    { label: '工具与耗材', icon: 'bucket' },
+    { label: '服务团队', icon: 'team' }
+  ];
+
+  function albumDataUri(label, iconKey) {
+    var ic = ALBUM_ICONS[iconKey] || '';
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">'
+      + '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">'
+      + '<stop offset="0" stop-color="#eef6f2"/><stop offset="1" stop-color="#dcebe4"/></linearGradient></defs>'
+      + '<rect width="800" height="600" fill="url(#bg)"/>'
+      + '<circle cx="690" cy="88" r="128" fill="#ffffff" opacity="0.42"/>'
+      + '<circle cx="92" cy="524" r="108" fill="#0e5c52" opacity="0.06"/>'
+      + '<g transform="translate(335,148) scale(5.4)" fill="none" stroke="#0e5c52" stroke-width="1.6" '
+      + 'stroke-linecap="round" stroke-linejoin="round" opacity="0.82">' + ic + '</g>'
+      + '<text x="400" y="436" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif" '
+      + 'font-size="42" font-weight="700" fill="#10433b">' + label + '</text>'
+      + '<text x="400" y="486" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif" '
+      + 'font-size="22" fill="#5f726b">默认示意图 · 实拍请联系商家</text>'
+      + '</svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  function show(el) { el.hidden = false; if (el.classList) el.classList.add('show'); }
+  function hide(el) { el.hidden = true; if (el.classList) el.classList.remove('show'); }
+
+  function toast(msg, ms) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, ms || 2200);
+  }
+
+  /* ---------------- 底部留资条：收起/展开/关闭 24h + 正文让位 ---------------- */
+  function leadClosed() {
+    try {
+      var ts = parseInt(localStorage.getItem(LEAD_CLOSED_KEY) || '0', 10);
+      if (!ts) return false;
+      if (Date.now() - ts < LEAD_CLOSED_MS) return true;
+      localStorage.removeItem(LEAD_CLOSED_KEY);
+      return false;
+    } catch (e) { return false; }
+  }
+
+  function safeAreaBottomPx() {
+    if (leadbarSafeBottom >= 0) return leadbarSafeBottom;
+    try {
+      var probe = document.createElement('div');
+      probe.style.cssText = 'position:fixed;left:-2px;bottom:0;width:1px;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none';
+      document.body.appendChild(probe);
+      leadbarSafeBottom = probe.getBoundingClientRect().height || 0;
+      probe.remove();
+    } catch (e) { leadbarSafeBottom = 0; }
+    return leadbarSafeBottom;
+  }
+
+  /* 量真实条高（不含 iOS 安全区），写进 --leadbar-h，body 的 padding-bottom 用它让位 */
+  function syncLeadbarSpace() {
+    var bar = $('leadBar');
+    var h = 0;
+    if (bar && bar.classList.contains('show') && getComputedStyle(bar).display !== 'none') {
+      h = bar.getBoundingClientRect().height - safeAreaBottomPx();
+    }
+    if (!(h > 0)) h = 0;
+    document.documentElement.style.setProperty('--leadbar-h', Math.round(h) + 'px');
+  }
+
+  function observeLeadbar() {
+    var bar = $('leadBar');
+    if (!bar || typeof ResizeObserver === 'undefined') return;
+    if (leadbarRO) { try { leadbarRO.disconnect(); } catch (e) {} }
+    leadbarRO = new ResizeObserver(function () {
+      if (leadbarRO._pending) return;
+      leadbarRO._pending = true;
+      requestAnimationFrame(function () { leadbarRO._pending = false; syncLeadbarSpace(); });
+    });
+    leadbarRO.observe(bar);
+  }
+
+  function setLeadbarOpen(open, focusPhone) {
+    var bar = $('leadBar');
+    var toggle = $('leadToggle');
+    if (!bar) return;
+    if (open) {
+      if (leadClosed()) { try { localStorage.removeItem(LEAD_CLOSED_KEY); } catch (e) {} }
+      if (!bar.classList.contains('show')) bar.classList.add('show');
+      observeLeadbar();
+    }
+    bar.classList.toggle('open', !!open);
+    if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && !captchaToken) loadCaptcha();
+    syncLeadbarSpace();
+    if (open && focusPhone) {
+      setTimeout(function () {
+        var ph = $('leadPhone');
+        if (!ph) return;
+        try { ph.focus({ preventScroll: true }); } catch (e) { try { ph.focus(); } catch (e2) {} }
+      }, 300);
+    }
+  }
+
+  function openLead(focusPhone) {
+    var bar = $('leadBar');
+    if (!bar) return;
+    if (bar.classList.contains('show') && bar.classList.contains('open')) {
+      if (focusPhone) {
+        var ph = $('leadPhone');
+        if (ph) { try { ph.focus({ preventScroll: true }); } catch (e) {} }
+      }
+      return;
+    }
+    setLeadbarOpen(true, focusPhone !== false);
+  }
+
+  function dismissLeadbar() {
+    try { localStorage.setItem(LEAD_CLOSED_KEY, String(Date.now())); } catch (e) {}
+    setLeadbarOpen(false);
+    var bar = $('leadBar');
+    if (bar) bar.classList.remove('show');
+    syncLeadbarSpace();
+    toast('已关闭留资栏，24 小时内不再显示');
+  }
+
+  function initLeadbar() {
+    var bar = $('leadBar');
+    if (!bar) return;
+    if (leadClosed()) { bar.classList.remove('show'); syncLeadbarSpace(); return; }
+    bar.classList.add('show');
+    observeLeadbar();
+    syncLeadbarSpace();
+    if (qs.get('lead') === '1') setTimeout(function () { openLead(true); }, 280);
+  }
+
+  function setMeta(attr, key, val) {
+    if (!val) return;
+    var el = document.querySelector('meta[' + attr + '="' + key + '"]');
+    if (!el) {
+      el = document.createElement('meta');
+      el.setAttribute(attr, key);
+      document.head.appendChild(el);
+    }
+    el.setAttribute('content', val);
+  }
+
+  function parseSlugInput(raw) {
+    var v = String(raw || '').trim();
+    if (!v) return '';
+    try {
+      if (/^https?:\/\//i.test(v)) {
+        var u = new URL(v);
+        var q = u.searchParams.get('slug');
+        v = q || (u.pathname.split('/').filter(Boolean).pop() || '');
+      }
+    } catch (e) {}
+    var m = v.match(/[?&]slug=([^&\s#]+)/i);
+    if (m) { try { v = decodeURIComponent(m[1]); } catch (e2) { v = m[1]; } }
+    v = v.replace(/^\/+|\/+$/g, '');
+    return v.trim().toLowerCase();
+  }
+
+  function showState(icon, title, desc, btnText, btnHref) {
+    $('loadingView').style.display = 'none';
+    $('app').classList.remove('show');
+    $('stateIcon').textContent = icon;
+    $('stateTitle').textContent = title;
+    $('stateDesc').textContent = desc;
+    $('stateBtn').textContent = btnText || '打开星籁AI';
+    $('stateBtn').href = btnHref || 'https://xinglaiai.com/ai-nav/';
+    $('stateView').classList.add('show');
+  }
+
+  function fail(msg, code) {
+    if (code === 404) {
+      showState('🏪', '这个商家主页不存在', '链接可能已失效或商家已下架，请向商家重新索取链接；如果你还没创建商家主页，请在账号中心填写资料后保存。');
+      var card404 = document.querySelector('#stateView .state-card');
+      if (card404 && !card404.querySelector('.slug-entry')) {
+        var box404 = document.createElement('div');
+        box404.className = 'slug-entry';
+        box404.innerHTML = '<p style="font-size:13px;color:#5b6b76;margin:14px 0 8px">粘贴商家链接或输入 slug</p>'
+          + '<input id="stateSlug" placeholder="粘贴商家链接，或输入 slug（如 qingjie-tongzhou）" autocomplete="off" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #cfdcd6;border-radius:10px;font-size:14px">'
+          + '<div style="display:flex;gap:8px;margin-top:8px"><button id="stateGo" type="button" style="flex:1;min-height:44px;border:0;border-radius:10px;background:#0e5c52;color:#fff;font-weight:700;cursor:pointer">打开</button>'
+          + '<a href="../account/dashboard.html#storeCard" style="flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;border:1px solid #cfe0da;color:#0e5c52;text-decoration:none;font-weight:600;box-sizing:border-box">创建我的主页</a></div>'
+          + '<p style="font-size:12px;color:#7d8f89;margin:10px 0 0">示例：<a href="?slug=qingjie-tongzhou" style="color:#0e5c52">洁净家政（通州店）</a> · <a href="?slug=sfe3f8b37fd" style="color:#0e5c52">净之屋除甲醛</a></p>';
+        card404.appendChild(box404);
+        var go404 = function () {
+          var v = parseSlugInput(document.getElementById('stateSlug').value);
+          if (!v) { document.getElementById('stateSlug').focus(); return; }
+          location.href = '?slug=' + encodeURIComponent(v);
+        };
+        document.getElementById('stateGo').addEventListener('click', go404);
+        document.getElementById('stateSlug').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go404(); } });
+      }
+    } else if (location.protocol === 'file:' || location.hostname !== 'xinglaiai.com' && !/\.xinglaiai\.com$/.test(location.hostname)) {
+      showState('🌐', '请用国内站打开', '当前为静态预览，数据接口仅在国内站可用。请从商家分享的 xinglaiai.com 链接进入。');
+    } else {
+      showState('📡', '页面暂时打不开', msg || '网络开小差了，请稍后重试。');
+    }
+  }
+
+  function normalizePhone(p) {
+    return String(p || '').replace(/[^\d+]/g, '');
+  }
+
+  function telHref(p) {
+    var n = normalizePhone(p);
+    if (n.indexOf('+') > 0) n = n.replace(/\+/g, '');
+    return 'tel:' + n;
+  }
+
+  function isOpenNow(hours) {
+    if (hours && typeof hours === 'object') return null;
+    var m = String(hours || '').match(/(\d{1,2})\s*[:：]\s*(\d{2})\s*[-–—~至]\s*(\d{1,2})\s*[:：]\s*(\d{2})/);
+    if (!m) return null;
+    var now = new Date();
+    var cur = now.getHours() * 60 + now.getMinutes();
+    var start = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+    var end = parseInt(m[3], 10) * 60 + parseInt(m[4], 10);
+    if (start === end) return true;
+    if (end > start) return cur >= start && cur < end;
+    return cur >= start || cur < end; // 跨夜营业
+  }
+
+  var DAY_ORDER = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+  var DAY_CN = { mon: '周一', tue: '周二', wed: '周三', thu: '周四', fri: '周五', sat: '周六', sun: '周日' };
+
+  function loadCaptcha() {
+    captchaToken = '';
+    $('captchaQuestion').textContent = '验证码加载中…';
+    $('leadCaptchaAnswer').value = '';
+    if (!slug) return;
+    fetch(API + '/store/' + encodeURIComponent(slug) + '/captcha', { cache: 'no-store' })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (d) {
+        if (!d || !d.ok || !d.token) throw new Error('captcha');
+        captchaToken = d.token;
+        $('captchaQuestion').textContent = d.question || '验证码';
+      })
+      .catch(function () {
+        $('captchaQuestion').textContent = '验证码加载失败，点 ↻ 重试';
+      });
+  }
+
+  function renderHours(d) {
+    var table = $('hoursTable');
+    table.textContent = '';
+    var hours = d.hours;
+    if (!hours || typeof hours !== 'object') { table.hidden = true; return; }
+    var today = (d.today && d.today.day) || '';
+    DAY_ORDER.forEach(function (key) {
+      var slots = hours[key];
+      var row = document.createElement('div');
+      row.className = 'hours-row' + (key === today ? ' today' : '');
+      var day = document.createElement('span');
+      day.className = 'hours-day';
+      day.textContent = DAY_CN[key];
+      var tm = document.createElement('span');
+      tm.className = 'hours-time';
+      if (!Array.isArray(slots) || !slots.length) {
+        tm.textContent = '休息';
+      } else {
+        tm.textContent = slots.map(function (s) { return s[0] + '-' + s[1]; }).join('、');
+      }
+      row.appendChild(day);
+      row.appendChild(tm);
+      table.appendChild(row);
+    });
+    table.hidden = false;
+    $('hoursText').textContent = d.hours_text || '—';
+  }
+
+  function mapUrls(d) {
+    var amap = '', baidu = '';
+    var name = encodeURIComponent(d.name || '商家');
+    var addr = encodeURIComponent([d.city || '', d.address || ''].join(''));
+    if (typeof d.lng === 'number' && typeof d.lat === 'number' && d.lng && d.lat) {
+      amap = 'https://uri.amap.com/marker?position=' + d.lng + ',' + d.lat +
+        '&name=' + name + '&src=xinglaiai&coordinate=gaode&callnative=1';
+      baidu = 'https://api.map.baidu.com/marker?location=' + d.lat + ',' + d.lng +
+        '&title=' + name + '&content=' + addr + '&output=html&coord_type=gcj02&src=webapp.xinglaiai';
+    } else if (d.address || d.city) {
+      amap = 'https://uri.amap.com/search?keyword=' + encodeURIComponent((d.city || '') + (d.address || '')) +
+        '&city=' + encodeURIComponent(d.city || '全国') + '&src=xinglaiai';
+      baidu = 'https://map.baidu.com/search/' + encodeURIComponent((d.city || '') + (d.address || '')) +
+        '?querytype=s&da_src=shareurl';
+    }
+    return { amap: amap, baidu: baidu };
+  }
+
+  function renderTags(d) {
+    var box = $('storeTags');
+    box.textContent = '';
+    var items = [];
+    if (d.industry) items.push({ text: d.industry, cls: 'local' });
+    if (d.city) items.push({ text: d.city, cls: '' });
+    if (d.hours) {
+      var op = (d.today && typeof d.today.open === 'boolean') ? d.today.open : isOpenNow(d.hours);
+      if (op !== null) items.push({ text: op ? '营业中' : '已打烊', cls: 'local' });
+    }
+    items.forEach(function (it) {
+      var s = document.createElement('span');
+      s.className = 'tag ' + (it.cls || '');
+      s.textContent = it.text;
+      box.appendChild(s);
+    });
+  }
+
+  function renderServices(list) {
+    var box = $('serviceList');
+    box.textContent = '';
+    $('svcCount').textContent = list.length ? list.length + ' 项服务' : '';
+    if (!list.length) {
+      var e = document.createElement('div');
+      e.className = 'empty';
+      e.textContent = '商家正在补充服务项目，可直接电话咨询报价。';
+      box.appendChild(e);
+      return;
+    }
+    list.forEach(function (svc, i) {
+      var d = document.createElement('details');
+      d.className = 'svc';
+      if (i === 0) d.open = true;
+      var s = document.createElement('summary');
+      var n = document.createElement('span');
+      n.className = 'sname';
+      n.textContent = svc.name || ('服务 ' + (i + 1));
+      s.appendChild(n);
+      if (svc.price) {
+        var p = document.createElement('span');
+        p.className = 'price';
+        p.textContent = svc.price;
+        s.appendChild(p);
+      }
+      var chev = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      chev.setAttribute('class', 'chev');
+      chev.setAttribute('viewBox', '0 0 20 20');
+      chev.setAttribute('aria-hidden', 'true');
+      var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', 'M5 8l5 5 5-5');
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', 'currentColor');
+      path.setAttribute('stroke-width', '1.8');
+      path.setAttribute('stroke-linecap', 'round');
+      chev.appendChild(path);
+      s.appendChild(chev);
+      d.appendChild(s);
+      if (svc.desc) {
+        var desc = document.createElement('div');
+        desc.className = 'sdesc';
+        desc.textContent = svc.desc;
+        d.appendChild(desc);
+      }
+      box.appendChild(d);
+    });
+  }
+
+  function renderPhotos(rawList) {
+    var list = Array.isArray(rawList) ? rawList.filter(Boolean) : [];
+    var isDefault = list.length === 0;
+    var items = isDefault
+      ? DEFAULT_ALBUM.map(function (it) {
+          return { src: albumDataUri(it.label, it.icon), label: it.label, def: true };
+        })
+      : list.map(function (url) { return { src: url, label: '', def: false }; });
+    var section = $('photoSection');
+    if (!items.length) { section.hidden = true; return; }
+    section.hidden = false;
+    var sub = section.querySelector('.sec-head .sub');
+    if (sub) sub.textContent = isDefault ? '默认示意图 · 实拍可联系商家' : '点击查看大图';
+    var oldNote = section.querySelector('.photo-note');
+    if (oldNote) oldNote.remove();
+    var grid = $('photoGrid');
+    grid.textContent = '';
+    grid.className = 'photos' + (items.length === 1 ? ' single' : '') + (isDefault ? ' photos-default' : '');
+    var failedCount = 0;
+    items.forEach(function (item, i) {
+      var cell = document.createElement('div');
+      cell.className = 'photo' + (item.def ? ' photo-default' : '');
+      var fb = document.createElement('div');
+      fb.className = 'ph-fallback';
+      fb.innerHTML = '<span class="ph-ico" aria-hidden="true">🖼️</span><span>图片加载中…</span>';
+      var img = document.createElement('img');
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.alt = item.def ? '门店示意图：' + item.label : '门店实拍 ' + (i + 1);
+      img.referrerPolicy = 'no-referrer';
+      img.addEventListener('load', function () { fb.style.display = 'none'; });
+      img.addEventListener('error', function () {
+        fb.innerHTML = '<span class="ph-ico" aria-hidden="true">🔍</span><span>' + PHOTO_FAIL_TEXT + '</span>';
+        img.style.display = 'none';
+        cell.classList.add('failed');
+        failedCount += 1;
+        if (failedCount === items.length && !isDefault) {
+          /* 全部真实图都加载失败：改成中文占位 + 默认相册，避免整排破图 */
+          setTimeout(function () {
+            if (!data) return;
+            renderPhotos([]);
+            toast('门店实拍图暂不可用，已展示默认示意图');
+          }, 500);
+        }
+      });
+      img.src = item.src;
+      cell.appendChild(fb);
+      cell.appendChild(img);
+      if (item.def) {
+        var tag = document.createElement('span');
+        tag.className = 'ph-tag';
+        tag.textContent = '示意图';
+        cell.appendChild(tag);
+      }
+      cell.addEventListener('click', function () {
+        if (cell.classList.contains('failed')) {
+          openLead(true);
+          toast('可留个电话，商家联系你发实拍图');
+          return;
+        }
+        if (img.style.display === 'none' || !img.naturalWidth) return;
+        $('lightboxImg').src = item.src;
+        $('lightboxImg').alt = item.def ? '门店示意图：' + item.label : '门店实拍 ' + (i + 1);
+        $('lightbox').classList.add('show');
+      });
+      grid.appendChild(cell);
+    });
+    if (isDefault) {
+      var note = document.createElement('div');
+      note.className = 'photo-note';
+      note.innerHTML = '<span class="pn-ico" aria-hidden="true">💡</span><span>商家暂未上传门店实拍，以上为默认示意图；想看真实照片可'
+        + '<button type="button" data-open-lead>留个电话</button>或直接致电商家。</span>';
+      section.appendChild(note);
+      var openBtn = note.querySelector('[data-open-lead]');
+      if (openBtn) openBtn.addEventListener('click', function () { openLead(true); });
+    }
+  }
+
+  function renderInfo(d) {
+    var addr = [d.city, d.address].filter(Boolean).join(' ');
+    $('addrText').textContent = addr || '地址请电话咨询';
+    var maps = mapUrls(d);
+    var box = $('mapLinks');
+    box.textContent = '';
+    if (maps.amap) {
+      var a = document.createElement('a');
+      a.className = 'map-link';
+      a.href = maps.amap;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = '🧭 高德地图';
+      box.appendChild(a);
+    }
+    if (maps.baidu) {
+      var b = document.createElement('a');
+      b.className = 'map-link baidu';
+      b.href = maps.baidu;
+      b.target = '_blank';
+      b.rel = 'noopener';
+      b.textContent = '🗺 百度地图';
+      box.appendChild(b);
+    }
+    var nav = $('navBtn');
+    if (maps.amap) nav.href = maps.amap;
+    else nav.href = 'https://uri.amap.com/search?keyword=' + encodeURIComponent(addr || '附近商家') + '&src=xinglaiai';
+
+    $('hoursText').textContent = d.hours_text || d.hours || '以商家实际营业时间为准';
+    renderHours(d);
+    $('phoneText').textContent = d.phone || '请在线留资';
+    $('phoneText').style.cursor = 'pointer';
+    $('phoneText').addEventListener('click', function () {
+      if (d.phone) location.href = telHref(d.phone);
+      else openLead(true);
+    });
+    if (d.phone) {
+      $('callBtn').href = telHref(d.phone);
+      $('wxCall').href = telHref(d.phone);
+    } else {
+      $('callBtn').addEventListener('click', function (e) { e.preventDefault(); toast('商家暂未填写电话，请先留资'); openLead(true); });
+    }
+    if (d.wechat) {
+      $('wechatRow').hidden = false;
+      $('wechatText').textContent = d.wechat;
+      $('wxId').textContent = d.wechat;
+    } else {
+      $('wechatRow').hidden = true;
+      $('wxId').textContent = '商家暂未填写微信号';
+    }
+    var op = (d.today && typeof d.today.open === 'boolean') ? d.today.open : isOpenNow(d.hours);
+    var todaySlots = ((d.today && d.today.slots) || []).map(function (s) { return s[0] + '-' + s[1]; }).join('、');
+    var dot = $('openDot');
+    var txt = $('openText');
+    if (op === true) {
+      dot.classList.add('open');
+      txt.textContent = (d.today && d.today.label ? d.today.label : '现在营业中') + (todaySlots ? ' · ' + todaySlots : '');
+    } else if (op === false) {
+      dot.classList.add('closed');
+      txt.textContent = (d.today && d.today.label ? d.today.label : '当前已打烊') + (todaySlots ? ' · ' + todaySlots : '');
+    } else {
+      txt.textContent = (d.hours_text || d.hours) ? '营业时间 ' + (d.hours_text || d.hours) : '营业时间以商家为准';
+    }
+  }
+
+  function renderSeo(d) {
+    var seo = d.seo || {};
+    var title = seo.title || ((d.name || '商家') + '｜' + (d.industry || '本地服务') + ' 服务价格·电话·地址');
+    document.title = title;
+    var desc = seo.description || d.intro || '查看商家服务、价格、地址与电话，一键拨号、导航到店。';
+    setMeta('name', 'description', desc);
+    if (seo.keywords) setMeta('name', 'keywords', seo.keywords);
+    setMeta('property', 'og:title', title);
+    setMeta('property', 'og:description', desc);
+    setMeta('property', 'og:url', PAGE_URL);
+    setMeta('property', 'og:image', (d.photos && d.photos[0]) || '');
+    setMeta('name', 'twitter:title', title);
+    setMeta('name', 'twitter:description', desc);
+    var canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.href = PAGE_URL;
+    var ld = {
+      '@context': 'https://schema.org',
+      '@type': 'LocalBusiness',
+      name: d.name || '',
+      description: d.intro || desc,
+      telephone: d.phone || '',
+      image: (d.photos || []).slice(0, 6),
+      url: PAGE_URL,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: d.city || '',
+        streetAddress: d.address || '',
+        addressCountry: 'CN'
+      }
+    };
+    if (d.hours) ld.openingHours = d.hours_text || d.hours;
+    if (d.industry) ld.knowsAbout = d.industry;
+    var old = document.getElementById('ldjson');
+    // GEO：服务端已注入完整 JSON-LD（含 geo/价格/营业时间）时保留，避免被简化版覆盖
+    if (old && old.getAttribute('data-ssr') === '1') { return; }
+    if (old) old.remove();
+    var s = document.createElement('script');
+    s.type = 'application/ld+json';
+    s.id = 'ldjson';
+    s.textContent = JSON.stringify(ld);
+    document.head.appendChild(s);
+  }
+
+  function render(d) {
+    data = d;
+    $('storeName').textContent = d.name || '商家主页';
+    $('storeLogo').textContent = (d.name || '店').trim().charAt(0) || '店';
+    $('storeIntro').textContent = d.intro || '';
+    renderTags(d);
+    renderSeo(d);
+    renderServices(d.services || []);
+    renderPhotos(d.photos || []);
+    renderInfo(d);
+    if (d.promotions) {
+      $('promoBox').hidden = false;
+      $('promoText').textContent = d.promotions;
+    } else {
+      $('promoBox').hidden = true;
+    }
+    $('callBtn').setAttribute('aria-label', '一键拨打 ' + (d.phone || '商家电话'));
+    $('navBtn').addEventListener('click', function (e) {
+      if (!data) { e.preventDefault(); toast('地址加载中，请稍后'); return; }
+    });
+    $('wxCall').href = d.phone ? telHref(d.phone) : 'https://xinglaiai.com/ai-nav/';
+    initLeadbar();
+    loadCaptcha();
+    $('loadingView').style.display = 'none';
+    $('app').classList.add('show');
+    document.body.classList.add('loaded');
+    // 顶部到店按钮在主信息区也有入口；若页面被直接打开到锚点，展开留资栏。
+    if (location.hash === '#lead' || location.hash === '#leadbar') setTimeout(function () { openLead(true); }, 340);
+  }
+
+  function load() {
+    if (!slug) {
+      showState('🔗', '缺少商家链接参数', '请使用商家分享的完整链接（包含 ?slug=），或扫描商家二维码进入。');
+      var card = document.querySelector('#stateView .state-card');
+      if (card && !card.querySelector('.slug-entry')) {
+        var box = document.createElement('div');
+        box.className = 'slug-entry';
+        box.innerHTML = '<p style="font-size:13px;color:#5b6b76;margin:14px 0 8px">粘贴商家链接或输入 slug，直接打开</p>'
+          + '<input id="stateSlug" placeholder="粘贴商家链接，或输入 slug（如 qingjie-tongzhou）" autocomplete="off" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #cfdcd6;border-radius:10px;font-size:14px">'
+          + '<div style="display:flex;gap:8px;margin-top:8px"><button id="stateGo" type="button" style="flex:1;min-height:44px;border:0;border-radius:10px;background:#0e5c52;color:#fff;font-weight:700;cursor:pointer">打开</button>'
+          + '<a href="../" style="flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;border:1px solid #cfe0da;color:#0e5c52;text-decoration:none;font-weight:600;box-sizing:border-box">返回首页</a></div>'
+          + '<p style="font-size:12px;color:#7d8f89;margin:10px 0 0">示例：<a href="?slug=qingjie-tongzhou" style="color:#0e5c52">qingjie-tongzhou</a> · <a href="?slug=qingjie-tongzhou" style="color:#0e5c52">洁净家政（通州店）</a></p>';
+        card.appendChild(box);
+        var go = function () {
+          var v = parseSlugInput(document.getElementById('stateSlug').value);
+          if (!v) { document.getElementById('stateSlug').focus(); return; }
+          location.href = '?slug=' + encodeURIComponent(v);
+        };
+        document.getElementById('stateGo').addEventListener('click', go);
+        document.getElementById('stateSlug').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+      }
+      return;
+    }
+    if (location.protocol === 'file:') {
+      showState('🌐', '请用国内站打开', '当前是本地静态文件，无法读取商家数据。请使用 xinglaiai.com 上的公开链接。');
+      return;
+    }
+    fetch(API + '/store/' + encodeURIComponent(slug), {
+      method: 'GET',
+      headers: { 'Accept': 'application/json' },
+      cache: 'no-store'
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, body: j }; });
+    }).then(function (res) {
+      if (res.status !== 200 || !res.body || res.body.ok !== true) {
+        var code = res.status === 404 ? 404 : (res.body && res.body.error) || '';
+        if (code === 404) fail('未找到商家', 404);
+        else fail((res.body && res.body.hint) || '商家数据读取失败', code);
+        return;
+      }
+      render(res.body);
+    }).catch(function () {
+      fail('网络连接失败，请检查网络后重试。');
+    });
+  }
+
+  function setLeadBusy(busy) {
+    leadSubmitting = !!busy;
+    var btn = $('leadSubmit');
+    if (!btn) return;
+    btn.disabled = !!busy;
+    btn.textContent = busy ? '提交中…' : '提交';
+    var form = $('leadForm');
+    if (form) form.setAttribute('aria-busy', busy ? 'true' : 'false');
+  }
+
+  function leadPhoneInvalid(input, msg) {
+    setLeadBusy(false);
+    if (input) {
+      input.classList.add('invalid');
+      input.setAttribute('aria-invalid', 'true');
+      try { input.focus({ preventScroll: true }); } catch (e) { try { input.focus(); } catch (e2) {} }
+    }
+    toast(msg);
+  }
+
+  function submitLead(e) {
+    e.preventDefault();
+    if (leadSubmitting) return;                      // 防重复提交（连点/回车）
+    var phoneInput = $('leadPhone');
+    var phone = (phoneInput.value || '').replace(/\D/g, '');
+    if (!phone) { leadPhoneInvalid(phoneInput, '请输入手机号，方便商家联系你'); return; }
+    if (phone.length !== 11) {
+      leadPhoneInvalid(phoneInput, '请输入 11 位手机号（当前 ' + phone.length + ' 位）');
+      return;
+    }
+    if (!/^1[3-9]\d{9}$/.test(phone)) { leadPhoneInvalid(phoneInput, '手机号格式不正确，请检查后重试'); return; }
+    var captchaAnswer = ($('leadCaptchaAnswer').value || '').replace(/\D/g, '');
+    if (!captchaToken) {
+      toast('验证码还没加载好，正在重新获取…');
+      loadCaptcha();
+      return;
+    }
+    if (!captchaAnswer) {
+      toast('请填写数学验证码答案');
+      try { $('leadCaptchaAnswer').focus({ preventScroll: true }); } catch (err) { $('leadCaptchaAnswer').focus(); }
+      return;
+    }
+    var need = $('leadNeed').value.trim();
+    setLeadBusy(true);
+    fetch(API + '/store/' + encodeURIComponent(slug) + '/lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ phone: phone, need: need, source: 'store_page',
+        captcha_token: captchaToken, captcha_answer: captchaAnswer })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, body: j }; });
+    }).then(function (res) {
+      setLeadBusy(false);
+      var body = res.body || {};
+      if (res.status === 200 && body.ok) {
+        $('leadForm').style.display = 'none';
+        $('leadSuccess').style.display = 'flex';
+        var mask = '已收到 ' + phone.slice(0, 3) + '****' + phone.slice(-4) + '，请保持电话畅通';
+        $('leadSuccessPhone').textContent = body.duplicate ? (body.hint || '该手机号已提交过，商家会尽快联系你') : mask;
+        $('leadPhone').value = '';
+        $('leadNeed').value = '';
+        $('leadCaptchaAnswer').value = '';
+        captchaToken = '';
+        loadCaptcha();
+        syncLeadbarSpace();
+        return;
+      }
+      if (res.status === 429) {
+        toast(body.hint || '提交太频繁，请稍后再试，或直接拨打商家电话');
+        loadCaptcha();
+        return;
+      }
+      if (res.status === 400 && body.error === 'CAPTCHA_FAIL') {
+        toast(body.hint || '验证码错误或已过期，请重新验证');
+        loadCaptcha();
+        try { $('leadCaptchaAnswer').focus({ preventScroll: true }); } catch (err2) { $('leadCaptchaAnswer').focus(); }
+        return;
+      }
+      toast(body.hint || '提交失败，请稍后重试或直接拨打电话');
+    }).catch(function () {
+      setLeadBusy(false);
+      toast('网络异常，提交失败，请稍后重试或直接拨打商家电话');
+    });
+  }
+
+  function copyText(text, okMsg) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg || '已复制'); })
+        .catch(function () { fallbackCopy(text, okMsg); });
+    } else {
+      fallbackCopy(text, okMsg);
+    }
+  }
+
+  function fallbackCopy(text, okMsg) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); toast(okMsg || '已复制'); }
+    catch (e) { toast('复制失败，请手动选择'); }
+    ta.remove();
+  }
+
+  // events
+  $('leadForm').addEventListener('submit', submitLead);
+  $('leadToggle').addEventListener('click', function () {
+    var open = $('leadBar').classList.contains('open');
+    setLeadbarOpen(!open, !open);
+  });
+  $('leadClose').addEventListener('click', dismissLeadbar);
+  $('leadPanel').addEventListener('transitionend', function (e) {
+    if (e && e.propertyName === 'max-height') syncLeadbarSpace();
+  });
+  window.addEventListener('resize', function () {
+    clearTimeout(leadbarResizeTimer);
+    leadbarResizeTimer = setTimeout(syncLeadbarSpace, 160);
+  });
+  window.addEventListener('load', syncLeadbarSpace);
+  $('againBtn').addEventListener('click', function () {
+    $('leadSuccess').style.display = 'none';
+    $('leadForm').style.display = 'block';
+    $('leadPhone').value = '';
+    $('leadNeed').value = '';
+    $('leadCaptchaAnswer').value = '';
+    captchaToken = '';
+    loadCaptcha();
+    setLeadbarOpen(true, true);
+  });
+  $('captchaRefresh').addEventListener('click', loadCaptcha);
+  $('leadCaptchaAnswer').addEventListener('input', function () {
+    this.value = this.value.replace(/\D/g, '').slice(0, 3);
+  });
+  $('wechatBtn').addEventListener('click', function () {
+    if (!data) return;
+    if (!data.wechat) { toast('商家暂未填写微信号，请电话联系或留资'); openLead(true); return; }
+    $('wxModal').classList.add('show');
+  });
+  $('wxClose').addEventListener('click', function () { $('wxModal').classList.remove('show'); });
+  $('wxModal').addEventListener('click', function (e) { if (e.target === $('wxModal')) $('wxModal').classList.remove('show'); });
+  $('copyWx').addEventListener('click', function () {
+    var text = ($('wxId').textContent || '').trim();
+    if (!text || text.indexOf('暂未') >= 0) { toast('商家暂未填写微信号'); return; }
+    copyText(text, '微信号已复制，去微信添加');
+  });
+  $('shareBtn').addEventListener('click', function () {
+    if (!data) return;
+    var title = (data.name || '商家主页') + '｜服务价格·电话·地址';
+    if (navigator.share) {
+      navigator.share({ title: title, text: data.intro || '', url: PAGE_URL }).catch(function () {});
+    } else {
+      copyText(PAGE_URL, '页面链接已复制，粘贴给朋友即可');
+    }
+  });
+  $('lightboxClose').addEventListener('click', function () { $('lightbox').classList.remove('show'); });
+  $('lightbox').addEventListener('click', function (e) { if (e.target === $('lightbox')) $('lightbox').classList.remove('show'); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      $('wxModal').classList.remove('show');
+      $('lightbox').classList.remove('show');
+      if ($('leadBar').classList.contains('open')) setLeadbarOpen(false, false);
+    }
+  });
+  $('leadPhone').addEventListener('input', function () {
+    this.value = this.value.replace(/\D/g, '').slice(0, 11);
+    this.classList.remove('invalid');
+    this.removeAttribute('aria-invalid');
+  });
+  $('leadPhone').addEventListener('blur', function () {
+    var v = (this.value || '').replace(/\D/g, '');
+    if (v && !/^1[3-9]\d{9}$/.test(v)) {
+      this.classList.add('invalid');
+      this.setAttribute('aria-invalid', 'true');
+    }
+  });
+
+  load();
+})();
+</script>
+<script defer src="../assets/site-shell.js?v=20261124e"></script>
+<script defer src="../assets/cs-widget.js?v=20261120a"></script>
+</body>
+</html>

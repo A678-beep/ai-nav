@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 提示词库：30 条可直接复制的模板（写作/图像/编程/效率）· 星籁 AI 导航</title>
+<meta name="description" content="30 条实测可用的 AI 提示词模板：小红书标题、公众号大纲、白底主图、代码审查、会议纪要、合同审查等，每条都带使用场景，复制即用。">
+<meta name="robots" content="noindex,nofollow"><meta name="googlebot" content="noindex,nofollow">
+<link rel="canonical" href="https://xinglaiai.com/ai-nav/prompts/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "AI 提示词库", "inLanguage": "zh-CN", "url": "https://xinglaiai.com/ai-nav/prompts/", "hasPart": [{"@type": "CreativeWork", "name": "小红书爆款标题", "text": "你是小红书家居博主，读者是租房女性。围绕主题「<主题>」，写 15 条标题，每条不超过 20 个汉字，必须含 1 个数字。禁止使用最、第一、绝对、天花板，禁止 emoji。输出表格：序号 | 标题 | 汉字数。"}, {"@type": "CreativeWork", "name": "公众号长文大纲", "text": "读者是工作 3 年的运营，他最近汇报总被老板打断。为我写一个 3000 字文章的 5 段大纲：钩子、原因、方法、案例、行动。每段先给 2 个要点，标注目标字数，段与段之间必须有递进关系，不能并列。"}, {"@type": "CreativeWork", "name": "知乎回答开头", "text": "问题：<问题原文>。用 3 行以内回答开头：第一句给结论，第二句说适用人群，第三句说本文能解决什么。不要写『谢邀』和自我介绍。"}, {"@type": "CreativeWork", "name": "60 秒口播稿", "text": "把以下内容改写成 60 秒口播稿：中文语速按每秒 4.2 字算，全文不超过 250 字；句子不超过 12 个字；在 3 秒、15 秒、40 秒处各标一个停顿点；首句必须是结论，不要自我介绍。<原文>"}, {"@type": "CreativeWork", "name": "亚马逊五点描述", "text": "产品：<产品与参数>。写 5 条 listing 五点描述，每条 150-200 字符。结构是：场景痛点 + 具体参数 + 使用结果。禁止出现 free shipping、best seller、eco-friendly 等违规表述。"}, {"@type": "CreativeWork", "name": "简历经历改写", "text": "把这段简历经历改写成 3 条 STAR 句式：每条以动词开头，包含数字结果。<经历原文>。不要编造数字，缺数据的地方用 [待填] 标出。"}, {"@type": "CreativeWork", "name": "英文商务邮件润色", "text": "把下面邮件改写成 120 词以内的英文商务邮件：收件人是德国客户，目的是要 Q3 报告反馈，截止 1 月 9 日。语气直接但不失礼。禁用 kindly、hereby、pursuant to。输出主题行 + 正文。<原文>"}, {"@type": "CreativeWork", "name": "长文降重改写", "text": "把下面这段改写成观点不变、句式完全不同的版本：拆长句为 15-30 字短句，替换连接词，打乱论证顺序，但保留所有数据与结论。不要替换专业术语。<原文>"}, {"@type": "CreativeWork", "name": "角色一致性提示词", "text": "基于参考图生成新场景，要求：角色五官、发型、服装保持一致；只改变动作与背景；写实风格，柔和侧光；不要改变脸型和年龄。输出英文提示词，包含角色描述 30 词以内 + 场景 20 词以内。"}, {"@type": "CreativeWork", "name": "电商白底主图", "text": "生成电商白底主图：商品居中，占画面约 70%，背景纯白（#FFFFFF），正上方柔光，轻微接触阴影；不要添加文字、logo、水印；保持商品原有颜色与材质。输出英文提示词。"}, {"@type": "CreativeWork", "name": "海报文字排版", "text": "为活动海报生成构图：主标题在画面上三分之一，副标题紧随其下，留白占 40%；不要生成乱码文字，文字区域用纯色块占位。输出英文提示词并说明版式位置。"}, {"@type": "CreativeWork", "name": "局部重绘指令", "text": "对选定区域做局部重绘：只修改<区域>，保持人物姿态、光影方向、背景不变；重绘强度建议 0.35-0.55；输出英文提示词 + 参数建议。"}, {"@type": "CreativeWork", "name": "风格迁移", "text": "把参考照片转成<风格：水墨/赛璐璐/胶片>插画：保留人物姿态与构图，改变质感与笔触，色彩不超过 5 个主色。输出英文提示词，风格词放在最前面。"}, {"@type": "CreativeWork", "name": "证件照生成", "text": "生成白底一寸证件照：正脸、平视、表情自然、不露齿；头顶留白约 10%；输出参数建议（尺寸 295×413、300dpi、底色 #FFFFFF）。"}, {"@type": "CreativeWork", "name": "代码审查清单", "text": "审查下面的 diff，按三级输出：阻塞（安全/数据丢失风险）、建议（可读性/性能）、可选（风格）。每条给出行号、问题、修改建议。不要评价未改动的旧代码。<diff>"}, {"@type": "CreativeWork", "name": "单元测试生成", "text": "为下面的函数生成单元测试：覆盖正常路径、边界值、异常分支；使用 <JUnit5/pytest> 与 Mockito；每个用例注释说明验证点。<代码>"}, {"@type": "CreativeWork", "name": "SQL 慢查询优化", "text": "下面这条 SQL 很慢，给出优化方案：先解释 EXPLAIN 输出中 type、rows、Extra 三列的问题，再给出索引建议（含字段顺序），最后给改写后的 SQL。<SQL 与表结构>"}, {"@type": "CreativeWork", "name": "报错定位", "text": "根据报错和堆栈定位根因：先判断是环境、依赖、数据还是逻辑问题；给出 3 个最可能的假设和验证命令；不要直接重写代码。<报错与堆栈>"}, {"@type": "CreativeWork", "name": "重构计划", "text": "为这个模块制定重构计划：先列出必须先补的测试（含特征测试），再按依赖顺序拆成不超过 5 个文件、400 行 diff 的小批次，每批说明验证方式。<模块说明>"}, {"@type": "CreativeWork", "name": "正则表达式", "text": "写一个正则匹配<目标>：给出正则、逐段解释、列 3 个匹配样例和 3 个不匹配样例，并提示可能的性能陷阱。<需求>"}, {"@type": "CreativeWork", "name": "会议纪要", "text": "把下面的会议转写整理成：议题 | 结论 | 待办（负责人 + 截止日期）| 风险。只写明确说过的内容，不要推测。<转写文本>"}, {"@type": "CreativeWork", "name": "周报汇总", "text": "把这些进度记录改写成周报：本周完成（带数字）、遇到问题、下周计划。每条不超过 30 字，避免形容词。<记录>"}, {"@type": "CreativeWork", "name": "发票信息提取", "text": "从下面的发票 OCR 文本中提取：发票号码、开票日期、金额、税额、购买方名称、税号。输出 JSON；识别不出的字段填 null，不要猜。<OCR 文本>"}, {"@type": "CreativeWork", "name": "客服质检评分", "text": "按以下 6 项给会话打分（每项 0-10）：响应速度、问题解决、语气礼貌、信息准确、合规表述、结尾引导。输出 JSON：各项得分、扣分理由、证据原句（不超过 30 字），以及红线是否触发。<会话文本>"}, {"@type": "CreativeWork", "name": "知识库问答", "text": "仅根据下面资料回答用户问题。资料里没有的信息，直接回答『资料中未提及』，不要补充外部知识。回答后用一行引用来源段落。<资料> <问题>"}, {"@type": "CreativeWork", "name": "长文档总结", "text": "总结这份文档：先给 3 句话结论，再按『背景 / 方法 / 数据 / 结论 / 风险』分点，每点不超过 2 行，数据保留原文数字。<文档>"}, {"@type": "CreativeWork", "name": "合同风险审查", "text": "审查这份合同，逐条列出风险：条款位置、风险描述、等级（高/中/低）、修改建议。重点关注付款、违约、知识产权、保密、争议解决。<合同>"}, {"@type": "CreativeWork", "name": "英语口语陪练", "text": "You are my English speaking partner. Do not guess. If I am unclear, tell me what you heard, then correct me in three lines: grammar, a more natural phrase, one follow-up question. Keep replies under 40 words."}, {"@type": "CreativeWork", "name": "翻译润色", "text": "把下面的中文翻译成英文，读起来像母语者写的：先给直译，再给地道版本，最后列出你改动的 3 处及原因。<原文>"}, {"@type": "CreativeWork", "name": "结构化输出", "text": "把下面的非结构化内容整理成 JSON：字段为 title、category、keywords（数组）、summary（50 字内）。如果字段缺失填 null，不要编造。<内容>"}]}</script>
+<style>
+:root{--bg:#080b12;--panel:#111827;--line:#1f2937;--txt:#e6edf7;--txt2:#9aa8bd;--txt3:#6b7a90;--cyan:#5ad1ff;--violet:#a78bfa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 82% -8%,rgba(90,209,255,.16),transparent 60%),var(--bg);color:var(--txt);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;line-height:1.8}
+a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;backdrop-filter:blur(12px);background:rgba(8,11,18,.85);border-bottom:1px solid var(--line)}
+.top-in{max-width:900px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800}
+.logo .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#04121c;font-weight:900}
+.top-in .nav-leadgen{margin-left:auto;color:var(--txt2);font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:8px;white-space:nowrap}
+.top-in .nav-leadgen:hover{color:var(--txt);border-color:rgba(90,209,255,.45)}
+.top-in .back{margin-left:8px;color:var(--txt2);font-size:13px}
+main{max-width:900px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:28px;line-height:1.4;margin:8px 0 10px}
+.meta{color:var(--txt3);font-size:12.5px;margin-bottom:22px;display:flex;gap:8px;flex-wrap:wrap}
+.content{font-size:15.5px;color:#cfd9e6}
+.content h2{font-size:20px;color:var(--txt);margin:28px 0 10px}
+.content h3{font-size:17px;color:var(--txt);margin:22px 0 8px}
+.content p{margin:12px 0}
+.content li{margin:6px 0}
+.content code{background:rgba(120,180,255,.12);padding:1px 6px;border-radius:5px;font-family:Consolas,monospace;font-size:13px}
+.content pre{background:#0a1018;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto}
+.content blockquote{border-left:3px solid var(--cyan);padding:4px 14px;color:var(--txt2);margin:16px 0}
+.ad-slot{margin:26px 0;min-height:100px;border:1px dashed rgba(120,140,170,.35);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--txt3);font-size:12px;text-align:center;background:rgba(17,24,39,.55)}
+.ad-slot small{display:block;font-size:10.5px;opacity:.7}
+.bread{color:var(--txt3);font-size:12.5px;margin-bottom:6px}
+.bread a{color:var(--cyan)}
+footer{border-top:1px solid var(--line);color:var(--txt3);font-size:12.5px;text-align:center;padding:20px}
+.related{margin:34px 0 10px;border-top:1px solid var(--line);padding-top:18px}.related h2{font-size:16px;color:var(--txt);margin:0 0 10px}.related ul{list-style:none;padding:0;margin:0}.related li{margin:8px 0}.related a{color:var(--cyan);font-size:14px}
+.tool-link{margin:14px 0 0}
+.tlinks a{display:inline-block;margin:0 8px 8px 0;padding:6px 12px;border:1px solid rgba(90,209,255,.25);border-radius:8px;font-size:13px;color:var(--cyan);background:rgba(90,209,255,.06)}
+.tlinks a:hover{background:rgba(90,209,255,.15)}
+.sec{margin:26px 0}
+.sec h2{font-size:17px;color:var(--txt);margin:0 0 10px}
+.tool-link a{display:inline-block;font-size:13px;color:var(--txt2);border:1px solid var(--line);border-radius:8px;padding:7px 12px}
+.tool-link a:hover{color:var(--txt);border-color:rgba(90,209,255,.45)}
+.top-in .back{padding:6px 0}
+.bread a{display:inline-block;padding:6px 0}
+.sec li a{display:inline-block;padding:5px 0}
+.sib a{padding:8px 12px}
+.cats a{display:inline-block;margin:0 8px 8px 0;padding:6px 12px;border:1px solid var(--line);border-radius:8px;font-size:13px;color:var(--txt2)}
+.cats a:hover{color:var(--txt);border-color:rgba(90,209,255,.45)}
+.cats h2{font-size:17px;margin:22px 0 10px}
+.tcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:6px 0 4px}
+.tcard{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:rgba(255,255,255,.02)}
+.tc-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tc-top b{font-size:14px;color:var(--txt)}
+.tc-top a{text-decoration:none}
+.tc-go{font-size:12px;color:var(--cyan);white-space:nowrap}
+.tc-d{margin:6px 0 0;font-size:12.5px;color:var(--txt3);line-height:1.5}
+.tc-lim{margin:6px 0 0;font-size:12px;color:var(--txt2)}
+.tnote{font-size:12px;color:var(--txt3);margin:8px 0 0}
+@media(max-width:640px){.tcards{grid-template-columns:1fr}.tc-top a{min-height:34px;display:inline-flex;align-items:center}}
+@media(max-width:640px){h1{font-size:22px}main{padding:20px 16px 40px}
+.related a,.tlinks a,.tool-link a,footer a,.sib a{min-height:36px;display:inline-flex;align-items:center}
+.list a{padding:14px 14px}
+td a{display:inline-block;padding:8px 0}
+.note a{display:inline-block;padding:7px 0}
+}
+
+/* ============ UI 升级 2026-11：更专业 / 更智能 ============ */
+:root{
+  --bg:#070a10; --bg2:#0a0f18; --panel:#0f1622; --panel2:#131c2b;
+  --line:rgba(148,163,184,.14); --line2:rgba(148,163,184,.22);
+  --txt:#e8eef8; --txt2:#9fb0c7; --txt3:#6b7c94;
+  --cyan:#38bdf8; --violet:#8b5cf6; --lime:#34d399;
+  --r:16px; --r-sm:11px;
+  --shadow:0 10px 30px -12px rgba(0,0,0,.7);
+  --shadow-lg:0 24px 60px -20px rgba(2,8,20,.9);
+}
+body{
+  background:
+    radial-gradient(900px 480px at 78% -10%,rgba(56,189,248,.10),transparent 60%),
+    radial-gradient(760px 420px at 12% 8%,rgba(139,92,246,.10),transparent 60%),
+    linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+  background-attachment:fixed;
+  font-feature-settings:"tnum" 1,"ss01" 1;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(148,163,184,.045) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(148,163,184,.045) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 78%);
+}
+.wrap,.top-in{position:relative;z-index:1}
+
+/* 顶栏 */
+.top{background:rgba(7,10,16,.72);border-bottom:1px solid var(--line);backdrop-filter:blur(18px) saturate(140%)}
+.top-in{height:62px;gap:18px}
+.brand{font-weight:800;letter-spacing:.2px}
+.brand small{color:var(--txt3);font-weight:600;letter-spacing:.14em}
+.top a{color:var(--txt2);font-size:13.5px;padding:8px 12px;border-radius:10px;transition:.18s}
+.top a:hover{color:var(--txt);background:rgba(148,163,184,.10)}
+.top .btn,.top .nav-cta{background:linear-gradient(135deg,var(--cyan),#6366f1);color:#04121c;font-weight:700;border-radius:10px;padding:8px 15px}
+.top .nav-cta:hover{filter:brightness(1.08)}
+
+/* Hero */
+.hero{padding:74px 0 40px;text-align:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11.5px;letter-spacing:.22em;color:#7dd3fc;
+  border:1px solid rgba(56,189,248,.28);background:rgba(56,189,248,.07);
+  padding:6px 14px;border-radius:999px;margin-bottom:20px;
+}
+.hero h1{
+  font-size:clamp(32px,4.4vw,56px);line-height:1.14;letter-spacing:-.02em;
+  font-weight:800;margin:0 0 16px;color:var(--txt);
+}
+.hero h1 span{
+  background:linear-gradient(120deg,#7dd3fc 0%,#a78bfa 60%,#7dd3fc 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero .lead,.hero p.sub{max-width:720px;margin:0 auto;color:var(--txt2);font-size:16px;line-height:1.75}
+
+/* 数据条 */
+.stats,.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:860px;margin:30px auto 6px}
+.stat,.stat-card{
+  background:linear-gradient(180deg,rgba(19,27,42,.9),rgba(12,18,28,.9));
+  border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;text-align:left;
+}
+.stat b,.stat-card b{display:block;font-size:26px;font-weight:800;color:#fff;letter-spacing:-.02em}
+.stat span,.stat-card span{font-size:12.5px;color:var(--txt3)}
+
+/* 搜索 */
+.search,.searchbox{position:relative;max-width:640px;margin:26px auto 0}
+.search input,.searchbox input{
+  width:100%;height:54px;border-radius:14px;border:1px solid var(--line2);
+  background:rgba(13,20,32,.9);color:var(--txt);font-size:15px;padding:0 118px 0 48px;outline:none;transition:.2s;
+}
+.search input:focus{border-color:rgba(56,189,248,.55);box-shadow:0 0 0 4px rgba(56,189,248,.12)}
+.search kbd,.searchbox kbd{
+  position:absolute;right:14px;top:15px;font-size:11.5px;color:var(--txt3);
+  border:1px solid var(--line2);border-radius:7px;padding:4px 8px;background:rgba(148,163,184,.07)
+}
+
+/* 分区标题 */
+.sec-head{display:flex;align-items:flex-end;gap:12px;margin:44px 0 18px}
+.sec-head h2{margin:0;font-size:21px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.sec-head h2::before{content:"";width:4px;height:19px;border-radius:3px;background:linear-gradient(180deg,var(--cyan),var(--violet))}
+.sec-head .more{margin-left:auto;font-size:13px;color:var(--cyan)}
+
+/* 工具卡片 */
+.card{
+  background:linear-gradient(180deg,rgba(20,28,43,.86),rgba(12,18,28,.86));
+  border:1px solid var(--line);border-radius:var(--r);padding:18px;
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),border-color .22s,box-shadow .22s;
+}
+.card:hover{transform:translateY(-4px);border-color:rgba(56,189,248,.42);box-shadow:var(--shadow-lg)}
+.card h3{font-size:15.5px;font-weight:700;color:var(--txt)}
+.card h3 i{width:30px;height:30px;border-radius:9px;font-size:13px;
+  background:linear-gradient(135deg,rgba(56,189,248,.22),rgba(139,92,246,.22));
+  border:1px solid rgba(148,163,184,.18);color:#cfe9ff}
+.card p{font-size:12.8px;line-height:1.65;color:var(--txt2)}
+.card .go{font-weight:600}
+.card .tagline{background:rgba(148,163,184,.08);border-radius:999px;padding:3px 9px;color:var(--txt3)}
+
+/* 分类胶囊 */
+.cats,.chips{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 22px}
+.cats a,.chips a,.chips button{
+  font-size:13px;padding:9px 15px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(15,22,34,.7);color:var(--txt2);transition:.18s
+}
+.cats a:hover,.chips a:hover{border-color:rgba(56,189,248,.45);color:#dff3ff;background:rgba(56,189,248,.08)}
+.cats a.on,.chips .on{background:linear-gradient(135deg,rgba(56,189,248,.16),rgba(139,92,246,.16));border-color:rgba(56,189,248,.45);color:#e8f7ff}
+
+/* 文章列表 */
+.art,.art-row,.list-item{border-bottom:1px solid var(--line);padding:16px 2px;transition:.16s}
+.art:hover,.art-row:hover,.list-item:hover{background:rgba(56,189,248,.045)}
+.art h3,.art-row h3{font-size:15.5px;margin:0 0 6px;line-height:1.5}
+
+/* 正文页增强 */
+.content{font-size:15.5px;line-height:1.9;color:#cdd8e6}
+.content h2{
+  font-size:20.5px;margin:34px 0 12px;padding-left:12px;position:relative;color:#fff;letter-spacing:-.01em
+}
+.content h2::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:3px;border-radius:2px;
+  background:linear-gradient(180deg,var(--cyan),var(--violet))}
+.content p{margin:0 0 16px}
+.content ul,.content ol{padding-left:22px;margin:0 0 18px}
+.content li{margin:6px 0}
+.content blockquote{margin:20px 0;padding:14px 18px;border-left:3px solid var(--cyan);
+  background:rgba(56,189,248,.06);border-radius:0 10px 10px 0;color:#bcd3e6}
+.content table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+.content th{background:rgba(148,163,184,.08);text-align:left;padding:10px 12px;border:1px solid var(--line)}
+.content td{padding:10px 12px;border:1px solid var(--line);color:var(--txt2)}
+.content tr:hover td{background:rgba(56,189,248,.04)}
+.content code{background:rgba(148,163,184,.12);padding:2px 6px;border-radius:6px;font-size:.92em}
+.content pre{background:#0a1120;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto}
+
+/* 文中工具卡 / 广告位 */
+.tcard,.tcards .tcard{background:linear-gradient(180deg,rgba(20,28,43,.9),rgba(12,18,28,.9));
+  border:1px solid var(--line);border-radius:14px;transition:.2s}
+.tcard:hover{border-color:rgba(56,189,248,.4);transform:translateY(-2px)}
+.ad-bottom{border-radius:14px}
+
+/* 页脚 */
+footer{border-top:1px solid var(--line);margin-top:48px;padding:26px 0 40px;color:var(--txt3);font-size:12.5px;line-height:1.9}
+footer a{color:var(--txt2)}
+
+/* 阅读进度条（文章页） */
+#rp{position:fixed;top:0;left:0;height:2px;width:0;z-index:60;
+  background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .1s linear}
+
+/* 移动端 */
+@media (max-width:760px){
+  .hero{padding:44px 0 24px}
+  .hero h1{font-size:31px;line-height:1.22}
+  .hero .lead,.hero p.sub{font-size:14.5px}
+  .stats,.stat-row{grid-template-columns:repeat(2,1fr);gap:10px}
+  .stat b{font-size:22px}
+  .search input,.searchbox input{height:50px;font-size:14px;padding-right:96px}
+  .sec-head{margin:32px 0 14px}
+  .content{font-size:15px;line-height:1.85}
+  .content h2{font-size:18.5px;margin:28px 0 10px}
+}
+
+/* 阅读宽度与页面节奏 */
+body>main{max-width:1000px;margin:0 auto;padding:0 22px 48px}
+article.content{max-width:820px;margin:0 auto}
+article.content p{letter-spacing:.01em}
+.crumb,.breadcrumb,.meta.crumb{font-size:12.5px;color:var(--txt3);margin:18px 0 14px}
+.crumb a,.breadcrumb a{color:var(--txt2)}
+@media (max-width:760px){body>main{padding:0 16px 40px}}
+
+/* 移动端布局修正 */
+@media (max-width:760px){
+  .top-in{height:56px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:6px;padding:0 12px;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .top-in::-webkit-scrollbar{display:none}
+  .brand{font-size:15.5px;white-space:nowrap;flex:0 0 auto}
+  .brand small{display:none}
+  .top a{padding:7px 11px;font-size:13px;white-space:nowrap;flex:0 0 auto}
+  .hero{padding:30px 0 18px}
+  .eyebrow{display:none}
+  .hero h1{font-size:27px;line-height:1.28;letter-spacing:-.015em;margin-bottom:12px}
+  .hero .lead,.hero p.sub{font-size:14px;line-height:1.7}
+  .stats,.stat-row{grid-template-columns:repeat(2,1fr);gap:9px;margin-top:22px}
+  .stat,.stat-card{padding:13px 14px}
+  .stat b,.stat-card b{font-size:22px}
+  .stat span,.stat-card span{font-size:11.5px}
+  .search,.searchbox{margin-top:18px}
+  .search input,.searchbox input{height:48px;padding:0 16px 0 42px;font-size:14px}
+  .search kbd,.searchbox kbd{display:none}
+  .sec-head{margin:30px 0 12px}
+  .sec-head h2{font-size:18px}
+  .cats,.chips{gap:8px}
+  .cats a,.chips a,.chips button{font-size:12.5px;padding:8px 12px}
+  .card{padding:15px}
+  footer{margin-top:36px;padding:22px 0 34px}
+}
+
+/* 头部品牌不再换行 */
+.brand{flex:0 0 auto;display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+.brand>div{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+.brand span,.brand b{white-space:nowrap}
+@media (max-width:760px){
+  .top-in{gap:4px;padding:0 10px}
+  .brand{margin-right:6px}
+  .brand>div{flex-direction:row}
+  .top a{padding:6px 9px;font-size:12.5px}
+  .hero h1{font-size:25px;padding:0 10px}
+  .hero .lead{padding:0 12px}
+}
+
+h2.grp{font-size:18px;color:var(--cyan);margin:30px 0 10px}
+.pcard{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px;background:rgba(17,24,39,.55)}
+.phead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.phead b{font-size:15px;color:var(--txt)}
+.phead span{font-size:12px;color:var(--txt3)}
+pre{white-space:pre-wrap;word-break:break-word;background:#0a1018;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;line-height:1.75;color:#cfd9e6;margin:0 0 8px;font-family:Consolas,"Microsoft YaHei",monospace}
+.copy{font-size:12.5px;color:var(--cyan);background:rgba(90,209,255,.1);border:1px solid rgba(90,209,255,.35);border-radius:8px;padding:5px 12px;cursor:pointer}
+.copy:hover{background:rgba(90,209,255,.2)}
+.filters{margin:16px 0 18px;display:flex;gap:8px;flex-wrap:wrap}
+.fbtn{padding:10px 16px;min-height:42px;display:inline-flex;align-items:center;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--txt2);font-size:13px;cursor:pointer}
+.fbtn.on{color:var(--cyan);border-color:rgba(90,209,255,.45);background:rgba(90,209,255,.1)}
+h2.grp{margin-top:22px}
+</style>
+<link rel="stylesheet" href="../assets/auth-nav.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23070a10'/%3E%3Cpath%20d='M32%2012l5.6%2013.6L51%2031l-13.4%205.4L32%2050l-5.6-13.6L13%2031l13.4-5.4z'%20fill='%2338bdf8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site-shell.css">
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="logo" href="../index.html"><span class="mark">✦</span>星籁 AI 导航</a>
+  <a class="nav-leadgen" href="/ai-nav/leadgen/">AI 获客</a>
+  <a class="back" href="../index.html">← 回首页</a>
+</div></header>
+<main>
+  <div class="bread"><a href="../index.html">首页</a> / 提示词库</div>
+  <h1>AI 提示词库</h1>
+  <p style="color:var(--txt3);font-size:13px">30 条模板，按场景分类；括号里的 &lt;主题&gt; 换成你自己的内容，复制后直接用</p>
+  <div class="filters">
+    <button class="fbtn on" data-f="all">全部</button>
+    <button class="fbtn" data-f="写作">写作</button>
+    <button class="fbtn" data-f="图像">图像</button>
+    <button class="fbtn" data-f="编程">编程</button>
+    <button class="fbtn" data-f="效率">效率</button>
+    <button class="fbtn" data-f="对话">对话</button>
+  </div>
+  <h2 class="grp">写作（8 条）</h2><div class="pcard" data-cat="写作"><div class="phead"><b>小红书爆款标题</b><span>同一篇笔记批量出 15 个候选标题</span></div><pre id="p-写作-1">你是小红书家居博主，读者是租房女性。围绕主题「&lt;主题&gt;」，写 15 条标题，每条不超过 20 个汉字，必须含 1 个数字。禁止使用最、第一、绝对、天花板，禁止 emoji。输出表格：序号 | 标题 | 汉字数。</pre><button class="copy" data-target="p-写作-1">复制提示词</button></div><div class="pcard" data-cat="写作"><div class="phead"><b>公众号长文大纲</b><span>把零散观点排成有推进感的五段结构</span></div><pre id="p-写作-2">读者是工作 3 年的运营，他最近汇报总被老板打断。为我写一个 3000 字文章的 5 段大纲：钩子、原因、方法、案例、行动。每段先给 2 个要点，标注目标字数，段与段之间必须有递进关系，不能并列。</pre><button class="copy" data-target="p-写作-2">复制提示词</button></div><div class="pcard" data-cat="写作"><div class="phead"><b>知乎回答开头</b><span>解决开头三行决定划走率的问题</span></div><pre id="p-写作-3">问题：&lt;问题原文&gt;。用 3 行以内回答开头：第一句给结论，第二句说适用人群，第三句说本文能解决什么。不要写『谢邀』和自我介绍。</pre><button class="copy" data-target="p-写作-3">复制提示词</button></div><div class="pcard" data-cat="写作"><div class="phead"><b>60 秒口播稿</b><span>把长文案压缩成能念的稿子</span></div><pre id="p-写作-4">把以下内容改写成 60 秒口播稿：中文语速按每秒 4.2 字算，全文不超过 250 字；句子不超过 12 个字；在 3 秒、15 秒、40 秒处各标一个停顿点；首句必须是结论，不要自我介绍。&lt;原文&gt;</pre><button class="copy" data-target="p-写作-4">复制提示词</button></div><div class="pcard" data-cat="写作"><div class="phead"><b>亚马逊五点描述</b><span>按场景、参数、结果写五条卖点</span></div><pre id="p-写作-5">产品：&lt;产品与参数&gt;。写 5 条 listing 五点描述，每条 150-200 字符。结构是：场景痛点 + 具体参数 + 使用结果。禁止出现 free shipping、best seller、eco-friendly 等违规表述。</pre><button class="copy" data-target="p-写作-5">复制提示词</button></div><div class="pcard" data-cat="写作"><div class="phead"><b>简历经历改写</b><span>把职责句改成带数字的结果句</span></div><pre id="p-写作-6">把这段简历经历改写成 3 条 STAR 句式：每条以动词开头，包含数字结果。&lt;经历原文&gt;。不要编造数字，缺数据的地方用 [待填] 标出。</pre><button class="copy" data-target="p-写作-6">复制提示词</button></div><div class="pcard" data-cat="写作"><div class="phead"><b>英文商务邮件润色</b><span>删掉中式客套，让收件人 30 秒看懂</span></div><pre id="p-写作-7">把下面邮件改写成 120 词以内的英文商务邮件：收件人是德国客户，目的是要 Q3 报告反馈，截止 1 月 9 日。语气直接但不失礼。禁用 kindly、hereby、pursuant to。输出主题行 + 正文。&lt;原文&gt;</pre><button class="copy" data-target="p-写作-7">复制提示词</button></div><div class="pcard" data-cat="写作"><div class="phead"><b>长文降重改写</b><span>保留观点，换叙述方式，不要洗稿</span></div><pre id="p-写作-8">把下面这段改写成观点不变、句式完全不同的版本：拆长句为 15-30 字短句，替换连接词，打乱论证顺序，但保留所有数据与结论。不要替换专业术语。&lt;原文&gt;</pre><button class="copy" data-target="p-写作-8">复制提示词</button></div><h2 class="grp">图像（6 条）</h2><div class="pcard" data-cat="图像"><div class="phead"><b>角色一致性提示词</b><span>同一角色多张图保持长相稳定</span></div><pre id="p-图像-1">基于参考图生成新场景，要求：角色五官、发型、服装保持一致；只改变动作与背景；写实风格，柔和侧光；不要改变脸型和年龄。输出英文提示词，包含角色描述 30 词以内 + 场景 20 词以内。</pre><button class="copy" data-target="p-图像-1">复制提示词</button></div><div class="pcard" data-cat="图像"><div class="phead"><b>电商白底主图</b><span>合规出图，不改商品本身</span></div><pre id="p-图像-2">生成电商白底主图：商品居中，占画面约 70%，背景纯白（#FFFFFF），正上方柔光，轻微接触阴影；不要添加文字、logo、水印；保持商品原有颜色与材质。输出英文提示词。</pre><button class="copy" data-target="p-图像-2">复制提示词</button></div><div class="pcard" data-cat="图像"><div class="phead"><b>海报文字排版</b><span>让模型把中文字排对</span></div><pre id="p-图像-3">为活动海报生成构图：主标题在画面上三分之一，副标题紧随其下，留白占 40%；不要生成乱码文字，文字区域用纯色块占位。输出英文提示词并说明版式位置。</pre><button class="copy" data-target="p-图像-3">复制提示词</button></div><div class="pcard" data-cat="图像"><div class="phead"><b>局部重绘指令</b><span>只改指定区域，其他保持不变</span></div><pre id="p-图像-4">对选定区域做局部重绘：只修改&lt;区域&gt;，保持人物姿态、光影方向、背景不变；重绘强度建议 0.35-0.55；输出英文提示词 + 参数建议。</pre><button class="copy" data-target="p-图像-4">复制提示词</button></div><div class="pcard" data-cat="图像"><div class="phead"><b>风格迁移</b><span>把照片转成指定画风</span></div><pre id="p-图像-5">把参考照片转成&lt;风格：水墨/赛璐璐/胶片&gt;插画：保留人物姿态与构图，改变质感与笔触，色彩不超过 5 个主色。输出英文提示词，风格词放在最前面。</pre><button class="copy" data-target="p-图像-5">复制提示词</button></div><div class="pcard" data-cat="图像"><div class="phead"><b>证件照生成</b><span>尺寸底色一步到位</span></div><pre id="p-图像-6">生成白底一寸证件照：正脸、平视、表情自然、不露齿；头顶留白约 10%；输出参数建议（尺寸 295×413、300dpi、底色 #FFFFFF）。</pre><button class="copy" data-target="p-图像-6">复制提示词</button></div><h2 class="grp">编程（6 条）</h2><div class="pcard" data-cat="编程"><div class="phead"><b>代码审查清单</b><span>让 AI 按风险等级审 PR</span></div><pre id="p-编程-1">审查下面的 diff，按三级输出：阻塞（安全/数据丢失风险）、建议（可读性/性能）、可选（风格）。每条给出行号、问题、修改建议。不要评价未改动的旧代码。&lt;diff&gt;</pre><button class="copy" data-target="p-编程-1">复制提示词</button></div><div class="pcard" data-cat="编程"><div class="phead"><b>单元测试生成</b><span>为函数生成能跑的测试</span></div><pre id="p-编程-2">为下面的函数生成单元测试：覆盖正常路径、边界值、异常分支；使用 &lt;JUnit5/pytest&gt; 与 Mockito；每个用例注释说明验证点。&lt;代码&gt;</pre><button class="copy" data-target="p-编程-2">复制提示词</button></div><div class="pcard" data-cat="编程"><div class="phead"><b>SQL 慢查询优化</b><span>读 EXPLAIN 给索引建议</span></div><pre id="p-编程-3">下面这条 SQL 很慢，给出优化方案：先解释 EXPLAIN 输出中 type、rows、Extra 三列的问题，再给出索引建议（含字段顺序），最后给改写后的 SQL。&lt;SQL 与表结构&gt;</pre><button class="copy" data-target="p-编程-3">复制提示词</button></div><div class="pcard" data-cat="编程"><div class="phead"><b>报错定位</b><span>从堆栈反推根因</span></div><pre id="p-编程-4">根据报错和堆栈定位根因：先判断是环境、依赖、数据还是逻辑问题；给出 3 个最可能的假设和验证命令；不要直接重写代码。&lt;报错与堆栈&gt;</pre><button class="copy" data-target="p-编程-4">复制提示词</button></div><div class="pcard" data-cat="编程"><div class="phead"><b>重构计划</b><span>把大改拆成可回滚的小步</span></div><pre id="p-编程-5">为这个模块制定重构计划：先列出必须先补的测试（含特征测试），再按依赖顺序拆成不超过 5 个文件、400 行 diff 的小批次，每批说明验证方式。&lt;模块说明&gt;</pre><button class="copy" data-target="p-编程-5">复制提示词</button></div><div class="pcard" data-cat="编程"><div class="phead"><b>正则表达式</b><span>写出来还要能看懂</span></div><pre id="p-编程-6">写一个正则匹配&lt;目标&gt;：给出正则、逐段解释、列 3 个匹配样例和 3 个不匹配样例，并提示可能的性能陷阱。&lt;需求&gt;</pre><button class="copy" data-target="p-编程-6">复制提示词</button></div><h2 class="grp">效率（5 条）</h2><div class="pcard" data-cat="效率"><div class="phead"><b>会议纪要</b><span>从录音转写里提炼行动项</span></div><pre id="p-效率-1">把下面的会议转写整理成：议题 | 结论 | 待办（负责人 + 截止日期）| 风险。只写明确说过的内容，不要推测。&lt;转写文本&gt;</pre><button class="copy" data-target="p-效率-1">复制提示词</button></div><div class="pcard" data-cat="效率"><div class="phead"><b>周报汇总</b><span>把零散进度写成周报</span></div><pre id="p-效率-2">把这些进度记录改写成周报：本周完成（带数字）、遇到问题、下周计划。每条不超过 30 字，避免形容词。&lt;记录&gt;</pre><button class="copy" data-target="p-效率-2">复制提示词</button></div><div class="pcard" data-cat="效率"><div class="phead"><b>发票信息提取</b><span>OCR 文本转结构化字段</span></div><pre id="p-效率-3">从下面的发票 OCR 文本中提取：发票号码、开票日期、金额、税额、购买方名称、税号。输出 JSON；识别不出的字段填 null，不要猜。&lt;OCR 文本&gt;</pre><button class="copy" data-target="p-效率-3">复制提示词</button></div><div class="pcard" data-cat="效率"><div class="phead"><b>客服质检评分</b><span>按规则给会话打分并给证据</span></div><pre id="p-效率-4">按以下 6 项给会话打分（每项 0-10）：响应速度、问题解决、语气礼貌、信息准确、合规表述、结尾引导。输出 JSON：各项得分、扣分理由、证据原句（不超过 30 字），以及红线是否触发。&lt;会话文本&gt;</pre><button class="copy" data-target="p-效率-4">复制提示词</button></div><div class="pcard" data-cat="效率"><div class="phead"><b>知识库问答</b><span>只根据资料回答，不知道就说不知道</span></div><pre id="p-效率-5">仅根据下面资料回答用户问题。资料里没有的信息，直接回答『资料中未提及』，不要补充外部知识。回答后用一行引用来源段落。&lt;资料&gt; &lt;问题&gt;</pre><button class="copy" data-target="p-效率-5">复制提示词</button></div><h2 class="grp">对话（5 条）</h2><div class="pcard" data-cat="对话"><div class="phead"><b>长文档总结</b><span>30 万字报告压成可读结构</span></div><pre id="p-对话-1">总结这份文档：先给 3 句话结论，再按『背景 / 方法 / 数据 / 结论 / 风险』分点，每点不超过 2 行，数据保留原文数字。&lt;文档&gt;</pre><button class="copy" data-target="p-对话-1">复制提示词</button></div><div class="pcard" data-cat="对话"><div class="phead"><b>合同风险审查</b><span>按条款逐条标风险等级</span></div><pre id="p-对话-2">审查这份合同，逐条列出风险：条款位置、风险描述、等级（高/中/低）、修改建议。重点关注付款、违约、知识产权、保密、争议解决。&lt;合同&gt;</pre><button class="copy" data-target="p-对话-2">复制提示词</button></div><div class="pcard" data-cat="对话"><div class="phead"><b>英语口语陪练</b><span>纠错而不捧场</span></div><pre id="p-对话-3">You are my English speaking partner. Do not guess. If I am unclear, tell me what you heard, then correct me in three lines: grammar, a more natural phrase, one follow-up question. Keep replies under 40 words.</pre><button class="copy" data-target="p-对话-3">复制提示词</button></div><div class="pcard" data-cat="对话"><div class="phead"><b>翻译润色</b><span>把直译改成地道表达</span></div><pre id="p-对话-4">把下面的中文翻译成英文，读起来像母语者写的：先给直译，再给地道版本，最后列出你改动的 3 处及原因。&lt;原文&gt;</pre><button class="copy" data-target="p-对话-4">复制提示词</button></div><div class="pcard" data-cat="对话"><div class="phead"><b>结构化输出</b><span>让模型稳定输出 JSON</span></div><pre id="p-对话-5">把下面的非结构化内容整理成 JSON：字段为 title、category、keywords（数组）、summary（50 字内）。如果字段缺失填 null，不要编造。&lt;内容&gt;</pre><button class="copy" data-target="p-对话-5">复制提示词</button></div>
+  <p style="font-size:13px;color:var(--txt3);margin-top:24px"><a href="../index.html">回首页</a> · <a href="../faq/">常见问题</a> · <a href="../glossary/">术语表</a></p>
+</main>
+<script>
+document.querySelectorAll('.fbtn').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('.fbtn').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    var f = b.getAttribute('data-f');
+    document.querySelectorAll('.pcard').forEach(function(card){
+      card.style.display = (f === 'all' || card.getAttribute('data-cat') === f) ? '' : 'none';
+    });
+    document.querySelectorAll('h2.grp').forEach(function(h){
+      var t = h.textContent || '';
+      h.style.display = (f === 'all' || t.indexOf(f) === 0) ? '' : 'none';
+    });
+  });
+});
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t = document.getElementById(b.getAttribute('data-target')).innerText;
+    navigator.clipboard.writeText(t).then(function(){ b.textContent='已复制 ✓'; setTimeout(function(){ b.textContent='复制提示词'; }, 1500); });
+  });
+});
+</script>
+<script defer src="../assets/site-shell.js"></script>
+<script defer src="../assets/auth.js"></script>
+</body>
+</html>
